@@ -15,7 +15,6 @@ const profileNeed = document.getElementById("profileNeed");
 const matchButton = document.getElementById("matchButton");
 const matchResults = document.getElementById("matchResults");
 
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function (character) {
     const entities = {
@@ -25,18 +24,20 @@ function escapeHTML(value) {
       '"': "&quot;",
       "'": "&#039;"
     };
-
     return entities[character];
   });
 }
 
-
-function getPrograms() {
-  return Array.isArray(window.scholarships)
-    ? window.scholarships
-    : [];
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : "#";
+  } catch {
+    return "#";
+  }
 }
-
 
 function getAvailability(program) {
   const status = String(program.status || "").toLowerCase();
@@ -50,7 +51,7 @@ function getAvailability(program) {
   }
 
   if (
-    status.includes("open") ||
+    status === "open" ||
     status.includes("accepting applications")
   ) {
     return "open";
@@ -59,42 +60,14 @@ function getAvailability(program) {
   return "check";
 }
 
-
 function getAvailabilityLabel(availability) {
   if (availability === "open") return "Open";
   if (availability === "closed") return "Closed";
   return "Check Availability";
 }
 
-
-function getSafeURL(value) {
-  try {
-    const url = new URL(value);
-
-    if (url.protocol === "https:") {
-      return url.href;
-    }
-  } catch (error) {
-    return "";
-  }
-
-  return "";
-}
-
-
 function renderResults() {
-  const programs = getPrograms();
-
-  if (
-    !keywordInput ||
-    !stateFilter ||
-    !gradeFilter ||
-    !statusFilter ||
-    !resultsGrid ||
-    !resultCount
-  ) {
-    return;
-  }
+  const programs = window.scholarships || [];
 
   const keyword = keywordInput.value.trim().toLowerCase();
   const selectedState = stateFilter.value;
@@ -145,20 +118,18 @@ function renderResults() {
         <p>Try another keyword or reset your filters.</p>
       </div>
     `;
-
     return;
   }
 
   resultsGrid.innerHTML = filtered.map(function (program) {
     const grades = (program.grades || [])
       .map(function (grade) {
-        if (grade === "College") return "College";
-        return "Grade " + grade;
+        return grade === "College" ? "College" : "Grade " + grade;
       })
       .join(", ");
 
     const availability = getAvailability(program);
-    const safeURL = getSafeURL(program.url);
+    const url = safeURL(program.url);
 
     return `
       <article class="resource-card">
@@ -191,210 +162,54 @@ function renderResults() {
           ${escapeHTML(program.deadline)}
         </p>
 
-        <p>
-          <strong>Application status:</strong>
-          ${escapeHTML(program.status)}
-        </p>
+        <p class="status">${escapeHTML(program.status)}</p>
 
         <p class="muted">
           Information source: ${escapeHTML(program.source)}
         </p>
 
-        ${
-          safeURL
-            ? `<a href="${escapeHTML(safeURL)}" target="_blank" rel="noopener noreferrer">
-                 Visit Official Resource →
-               </a>`
-            : `<p>Official website link is unavailable.</p>`
-        }
+        <a href="${escapeHTML(url)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visit Official Resource →
+        </a>
       </article>
     `;
   }).join("");
 }
 
-
-// Extract a minimum GPA only when the program record states one clearly.
 function getMinimumGPA(program) {
-  const eligibility = String(program.eligibility || "");
+  const text = String(program.eligibility || "");
 
   const patterns = [
-    /minimum unweighted GPA of\s*([0-9]+(?:\.[0-9]+)?)/i,
-    /at least a\s*([0-9]+(?:\.[0-9]+)?)\s*GPA/i,
-    /at least\s*([0-9]+(?:\.[0-9]+)?)\s*GPA/i
+    /at least\s+(?:a\s+)?(\d(?:\.\d{1,2})?)\s*(?:unweighted\s+)?GPA/i,
+    /minimum\s+(?:unweighted\s+)?GPA\s+(?:of\s+)?(\d(?:\.\d{1,2})?)/i,
+    /GPA\s+of\s+(\d(?:\.\d{1,2})?)\s+or higher/i
   ];
 
   for (const pattern of patterns) {
-    const match = eligibility.match(pattern);
-
-    if (match) {
-      return Number(match[1]);
-    }
+    const match = text.match(pattern);
+    if (match) return Number(match[1]);
   }
 
   return null;
 }
 
-
-// Identify need-based programs only when the record provides evidence.
-function isNeedBased(program) {
-  const description = [
-    program.category,
-    program.name,
-    program.eligibility
-  ].join(" ").toLowerCase();
-
-  return (
-    description.includes("need-based") ||
-    description.includes("financial need") ||
-    description.includes("pell grant") ||
-    description.includes("work-study") ||
-    description.includes("tuition aid grant") ||
-    description.includes("garden state guarantee")
-  );
-}
-
-
-function getLocationMatch(program, selectedState) {
-  if (!selectedState) return true;
-
-  if (program.state === "Nationwide") return true;
-
-  if (selectedState === "New Jersey") {
-    return program.state === "New Jersey";
-  }
-
-  return false;
-}
-
-
-function getGradeMatch(program, selectedGrade) {
-  if (!selectedGrade) return true;
-
-  return Array.isArray(program.grades) &&
-    program.grades.includes(selectedGrade);
-}
-
-
-function getMatchReason(program, profile) {
-  const reasons = [];
-
-  if (program.state === "Nationwide") {
-    reasons.push("Nationwide program");
-  } else {
-    reasons.push("Location matches");
-  }
-
-  reasons.push("Education level matches");
-
-  const minimumGPA = getMinimumGPA(program);
-
-  if (minimumGPA !== null && profile.gpa !== null) {
-    if (profile.gpa >= minimumGPA) {
-      reasons.push(`Entered GPA meets the listed ${minimumGPA} minimum`);
-    } else {
-      reasons.push(`Entered GPA is below the listed ${minimumGPA} minimum`);
-    }
-  } else if (minimumGPA !== null) {
-    reasons.push(`Minimum GPA listed: ${minimumGPA}`);
-  } else {
-    reasons.push("No specific GPA minimum recorded");
-  }
-
-  if (profile.major && profile.major !== "Undecided") {
-    if (
-      Array.isArray(program.majors) &&
-      program.majors.length > 0
-    ) {
-      if (program.majors.includes(profile.major)) {
-        reasons.push("Major matches program data");
-      } else {
-        reasons.push("Major is not listed as a match");
-      }
-    } else {
-      reasons.push("Major restrictions are not specified in this record");
-    }
-  }
-
-  if (profile.need === "Yes" && isNeedBased(program)) {
-    reasons.push("Financial-need focus identified");
-  }
-
-  if (profile.need === "No" && !isNeedBased(program)) {
-    reasons.push("No financial-need requirement identified in this record");
-  }
-
-  return reasons;
-}
-
-
-function getMatchScore(program, profile) {
-  let score = 50;
-
-  if (program.state === "Nationwide") {
-    score += 5;
-  }
-
-  const minimumGPA = getMinimumGPA(program);
-
-  if (minimumGPA !== null && profile.gpa !== null) {
-    if (profile.gpa >= minimumGPA) {
-      score += 20;
-    } else {
-      score -= 25;
-    }
-  }
-
-  if (
-    profile.major &&
-    profile.major !== "Undecided" &&
-    Array.isArray(program.majors) &&
-    program.majors.length > 0
-  ) {
-    score += program.majors.includes(profile.major) ? 15 : -15;
-  }
-
-  if (profile.need === "Yes" && isNeedBased(program)) {
-    score += 10;
-  }
-
-  if (profile.need === "No" && !isNeedBased(program)) {
-    score += 5;
-  }
-
-  if (getAvailability(program) === "closed") {
-    score -= 20;
-  }
-
-  return score;
-}
-
-
 function findMatches() {
-  if (
-    !profileState ||
-    !profileGrade ||
-    !profileGPA ||
-    !profileMajor ||
-    !profileNeed ||
-    !matchResults
-  ) {
-    return;
-  }
+  const programs = window.scholarships || [];
 
-  const selectedState = profileState.value;
-  const selectedGrade = profileGrade.value;
+  const state = profileState.value;
+  const grade = profileGrade.value;
   const gpaValue = profileGPA.value.trim();
-  const selectedMajor = profileMajor.value;
-  const selectedNeed = profileNeed.value;
+  const major = profileMajor.value;
+  const need = profileNeed.value;
 
-  if (!selectedState || !selectedGrade) {
+  matchResults.innerHTML = "";
+
+  if (!state || !grade) {
     matchResults.innerHTML = `
-      <div class="no-results">
-        <h4>More information needed</h4>
-        <p>Please select your state and education level.</p>
-      </div>
+      <p>Please select your state and education level first.</p>
     `;
-
     return;
   }
 
@@ -405,151 +220,175 @@ function findMatches() {
 
     if (!Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
       matchResults.innerHTML = `
-        <div class="no-results">
-          <h4>Invalid GPA</h4>
-          <p>Enter an unweighted GPA between 0.0 and 4.0.</p>
-        </div>
+        <p>Please enter a valid unweighted GPA between 0.0 and 4.0.</p>
       `;
-
       return;
     }
   }
 
-  const profile = {
-    state: selectedState,
-    grade: selectedGrade,
-    gpa: gpa,
-    major: selectedMajor,
-    need: selectedNeed
-  };
+  const matches = [];
 
-  const programs = getPrograms();
+  programs.forEach(function (program) {
+    const grades = program.grades || [];
 
-  const matches = programs
-    .filter(function (program) {
-      return (
-        getLocationMatch(program, profile.state) &&
-        getGradeMatch(program, profile.grade)
-      );
-    })
-    .map(function (program) {
-      return {
-        program: program,
-        score: getMatchScore(program, profile),
-        reasons: getMatchReason(program, profile)
-      };
-    })
-    .sort(function (a, b) {
-      return b.score - a.score;
+    const isNationwide = program.state === "Nationwide";
+    const isStateMatch =
+      state === "New Jersey"
+        ? isNationwide || program.state === "New Jersey"
+        : isNationwide;
+
+    if (!isStateMatch || !grades.includes(grade)) return;
+
+    const minimumGPA = getMinimumGPA(program);
+
+    if (minimumGPA !== null && gpa !== null && gpa < minimumGPA) {
+      return;
+    }
+
+    let score = 0;
+    const reasons = [];
+
+    if (program.state === state) {
+      score += 3;
+      reasons.push("Location matches your selected state");
+    } else if (isNationwide) {
+      score += 2;
+      reasons.push("Available nationwide");
+    }
+
+    score += 3;
+    reasons.push("Education level matches");
+
+    if (minimumGPA !== null) {
+      if (gpa !== null) {
+        score += 2;
+        reasons.push("Your GPA meets the stated minimum");
+      } else {
+        reasons.push("GPA requirement needs to be checked");
+      }
+    }
+
+    const eligibilityText =
+      String(program.eligibility || "").toLowerCase();
+
+    const needBased =
+      eligibilityText.includes("need-based") ||
+      eligibilityText.includes("financial need");
+
+    if (need === "Yes" && needBased) {
+      score += 2;
+      reasons.push("Program mentions financial need");
+    }
+
+    const supportedMajors = program.majors || [];
+
+    if (
+      major &&
+      major !== "Other" &&
+      major !== "Undecided" &&
+      supportedMajors.some(function (item) {
+        return String(item).toLowerCase() === major.toLowerCase();
+      })
+    ) {
+      score += 2;
+      reasons.push("Major matches program data");
+    }
+
+    if (
+      major &&
+      major !== "Other" &&
+      major !== "Undecided" &&
+      supportedMajors.length === 0
+    ) {
+      reasons.push("Major-specific eligibility has not been recorded");
+    }
+
+    matches.push({
+      program,
+      score,
+      reasons,
+      minimumGPA
     });
+  });
+
+  matches.sort(function (a, b) {
+    const statusOrder = {
+      open: 0,
+      check: 1,
+      closed: 2
+    };
+
+    const statusDifference =
+      statusOrder[getAvailability(a.program)] -
+      statusOrder[getAvailability(b.program)];
+
+    return statusDifference || b.score - a.score;
+  });
 
   if (matches.length === 0) {
     matchResults.innerHTML = `
-      <div class="no-results">
-        <h4>No potential matches found</h4>
-        <p>
-          Try a different education level or location.
-          You can also browse all programs below.
-        </p>
-      </div>
+      <h4>No potential matches found</h4>
+      <p>Try changing your profile information. This does not mean you are ineligible for every scholarship.</p>
     `;
-
     return;
   }
 
-  const cards = matches.map(function (item) {
-    const program = item.program;
-    const availability = getAvailability(program);
-    const safeURL = getSafeURL(program.url);
-
-    return `
-      <article class="match-card">
-        <span class="match-label">
-          ${getAvailabilityLabel(availability)}
-        </span>
-
-        <h5>${escapeHTML(program.name)}</h5>
-
-        <p>
-          <strong>Award:</strong>
-          ${escapeHTML(program.award)}
-        </p>
-
-        <p>
-          <strong>Why it appeared:</strong>
-          ${escapeHTML(item.reasons.join(" · "))}
-        </p>
-
-        <p>
-          <strong>Deadline:</strong>
-          ${escapeHTML(program.deadline)}
-        </p>
-
-        <p>
-          <strong>Eligibility:</strong>
-          ${escapeHTML(program.eligibility)}
-        </p>
-
-        ${
-          safeURL
-            ? `<a href="${escapeHTML(safeURL)}" target="_blank" rel="noopener noreferrer">
-                 Check Official Requirements →
-               </a>`
-            : ""
-        }
-      </article>
-    `;
-  }).join("");
-
   matchResults.innerHTML = `
-    <h4>${matches.length} Potential Matches Found</h4>
-
+    <h4>${matches.length} Potential Matches</h4>
     <p class="match-notice">
-      These results are preliminary matches based on the information
-      currently stored in the directory. They do not confirm eligibility.
-      Closed programs are shown for reference and are not currently
-      presented as open opportunities.
+      These are preliminary matches based on the information currently
+      stored in the database. They are not confirmed eligibility decisions.
+      Some requirements, including citizenship, residency, income,
+      and GPA, may need separate verification.
     </p>
+    ${matches.map(function (item) {
+      const program = item.program;
+      const availability = getAvailability(program);
 
-    ${cards}
+      return `
+        <article class="match-card">
+          <span class="match-label">
+            ${getAvailabilityLabel(availability)}
+          </span>
+
+          <h5>${escapeHTML(program.name)}</h5>
+
+          <p><strong>Award:</strong> ${escapeHTML(program.award)}</p>
+
+          <p><strong>Deadline:</strong> ${escapeHTML(program.deadline)}</p>
+
+          <p><strong>Why it appeared:</strong>
+            ${escapeHTML(item.reasons.join("; "))}
+          </p>
+
+          <p><strong>Eligibility:</strong>
+            ${escapeHTML(program.eligibility)}
+          </p>
+
+          <a href="${escapeHTML(safeURL(program.url))}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Check Official Requirements →
+          </a>
+        </article>
+      `;
+    }).join("")}
   `;
 }
 
+keywordInput.addEventListener("input", renderResults);
+stateFilter.addEventListener("change", renderResults);
+gradeFilter.addEventListener("change", renderResults);
+statusFilter.addEventListener("change", renderResults);
 
-// Search and filter events
-if (keywordInput) {
-  keywordInput.addEventListener("input", renderResults);
-}
+resetButton.addEventListener("click", function () {
+  keywordInput.value = "";
+  stateFilter.value = "";
+  gradeFilter.value = "";
+  statusFilter.value = "";
+  renderResults();
+});
 
-if (stateFilter) {
-  stateFilter.addEventListener("change", renderResults);
-}
+matchButton.addEventListener("click", findMatches);
 
-if (gradeFilter) {
-  gradeFilter.addEventListener("change", renderResults);
-}
-
-if (statusFilter) {
-  statusFilter.addEventListener("change", renderResults);
-}
-
-if (resetButton) {
-  resetButton.addEventListener("click", function () {
-    keywordInput.value = "";
-    stateFilter.value = "";
-    gradeFilter.value = "";
-    statusFilter.value = "";
-
-    renderResults();
-  });
-}
-
-
-// Personalized finder event
-if (matchButton) {
-  matchButton.addEventListener("click", findMatches);
-}
-
-
-// Initial page rendering
 renderResults();
