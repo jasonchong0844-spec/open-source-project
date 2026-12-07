@@ -129,3 +129,62 @@ const scholarships = [
 ];
 
 window.scholarships = scholarships;
+
+scholarships.push(
+  {
+    id: "nj-governor-urban",
+    name: "Governor's Urban Scholarship",
+    category: "Merit Scholarship",
+    state: "New Jersey",
+    grades: ["12"],
+    award: "Check official program",
+    deadline: "Check HESAA",
+    status: "Check current application availability",
+    eligibility: "For eligible New Jersey students who rank in the top 5% of their high school class and have at least a 3.0 GPA at the end of junior year. Applicants must reside in one of the 33 designated municipalities.",
+    url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+  },
+  {
+    id: "njbest-529",
+    name: "NJBEST 529 Scholarship",
+    category: "State Scholarship",
+    state: "New Jersey",
+    grades: ["12", "College"],
+    award: "Up to $6,000",
+    deadline: "Check HESAA",
+    status: "Check current application availability",
+    eligibility: "For eligible student beneficiaries of NJBEST 529 College Savings Plan accounts when the saved funds are used for qualified expenses at an accredited postsecondary school in New Jersey.",
+    url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+  },
+  {
+    id: "nj-governor-vocations",
+    name: "Governor's Industry Vocations Scholarship",
+    category: "Career and Technical Education",
+    state: "New Jersey",
+    grades: ["12", "College"],
+    award: "Check official program",
+    deadline: "Fall: December 1; Spring: June 1",
+    status: "Check next application period",
+    eligibility: "Supports eligible women and students of color pursuing a certificate or degree in a construction-related field at an eligible New Jersey community college, county vocational or technical school, or proprietary trade school.",
+    url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+  },
+  {
+    id: "jack-kent-cooke-college",
+    name: "Jack Kent Cooke College Scholarship",
+    category: "Merit and Need-Based Scholarship",
+    state: "Nationwide",
+    grades: ["12"],
+    award: "Up to $55,000 per year",
+    deadline: "November 11, 2026",
+    status: "2027 application closed",
+    eligibility: "For high-achieving high school seniors planning to graduate in spring 2027 and attend an accredited four-year college in fall 2027. Applicants need a minimum unweighted GPA of 3.75, qualifying test scores, and demonstrated financial need. The foundation considers family income up to $95,000.",
+    url: "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/",
+    source: "Jack Kent Cooke Foundation",
+    sourceUrl: "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/"
+  }
+);
