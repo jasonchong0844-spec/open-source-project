@@ -2,6 +2,7 @@
 const keywordInput = document.getElementById("keyword");
 const stateFilter = document.getElementById("stateFilter");
 const gradeFilter = document.getElementById("gradeFilter");
+const statusFilter = document.getElementById("statusFilter");
 const resetButton = document.getElementById("resetButton");
 const resultsGrid = document.getElementById("resultsGrid");
 const resultCount = document.getElementById("resultCount");
@@ -19,12 +20,41 @@ function escapeHTML(value) {
   });
 }
 
+// Do not assume a program is open unless its data explicitly confirms it.
+function getAvailability(program) {
+  const status = String(program.status || "").toLowerCase();
+
+  if (
+    status.includes("closed") ||
+    status.includes("passed") ||
+    status.includes("expired")
+  ) {
+    return "closed";
+  }
+
+  if (
+    status.includes("open") ||
+    status.includes("accepting applications")
+  ) {
+    return "open";
+  }
+
+  return "check";
+}
+
+function getAvailabilityLabel(availability) {
+  if (availability === "open") return "Open";
+  if (availability === "closed") return "Closed";
+  return "Check Availability";
+}
+
 function renderResults() {
   const programs = window.scholarships || [];
 
   const keyword = keywordInput.value.trim().toLowerCase();
   const selectedState = stateFilter.value;
   const selectedGrade = gradeFilter.value;
+  const selectedStatus = statusFilter.value;
 
   const filtered = programs.filter(function (program) {
     const searchableText = [
@@ -38,12 +68,26 @@ function renderResults() {
       program.source
     ].join(" ").toLowerCase();
 
-    const matchesKeyword = !keyword || searchableText.includes(keyword);
-    const matchesState = !selectedState || program.state === selectedState;
-    const matchesGrade = !selectedGrade ||
+    const matchesKeyword =
+      !keyword || searchableText.includes(keyword);
+
+    const matchesState =
+      !selectedState || program.state === selectedState;
+
+    const matchesGrade =
+      !selectedGrade ||
       (program.grades || []).includes(selectedGrade);
 
-    return matchesKeyword && matchesState && matchesGrade;
+    const matchesStatus =
+      !selectedStatus ||
+      getAvailability(program) === selectedStatus;
+
+    return (
+      matchesKeyword &&
+      matchesState &&
+      matchesGrade &&
+      matchesStatus
+    );
   });
 
   resultCount.textContent =
@@ -67,11 +111,14 @@ function renderResults() {
       })
       .join(", ");
 
+    const availability = getAvailability(program);
+
     return `
       <article class="resource-card">
         <div>
           <span class="tag">${escapeHTML(program.category)}</span>
           <span class="tag">${escapeHTML(program.state)}</span>
+          <span class="tag">${getAvailabilityLabel(availability)}</span>
         </div>
 
         <h3>${escapeHTML(program.name)}</h3>
@@ -114,11 +161,13 @@ function renderResults() {
 keywordInput.addEventListener("input", renderResults);
 stateFilter.addEventListener("change", renderResults);
 gradeFilter.addEventListener("change", renderResults);
+statusFilter.addEventListener("change", renderResults);
 
 resetButton.addEventListener("click", function () {
   keywordInput.value = "";
   stateFilter.value = "";
   gradeFilter.value = "";
+  statusFilter.value = "";
   renderResults();
 });
 
