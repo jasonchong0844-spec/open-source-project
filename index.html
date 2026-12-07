@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="StudentAid Navigator helps students discover scholarships, grants, and financial aid opportunities.">
+  <meta name="description" content="Find scholarships, grants, and financial aid opportunities with StudentAid Navigator.">
   <title>StudentAid Navigator</title>
 
   <style>
@@ -113,12 +113,14 @@
 
     .primary-button {
       display: inline-block;
-      margin-top: 28px;
+      margin-top: 20px;
       padding: 13px 23px;
+      border: 0;
       border-radius: 8px;
       background: var(--primary);
       color: white;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .primary-button:hover {
@@ -137,7 +139,6 @@
     .section-heading h2 {
       margin-bottom: 7px;
       font-size: 29px;
-      letter-spacing: -0.5px;
     }
 
     .section-heading p {
@@ -156,7 +157,13 @@
 
     .search-panel h3 {
       margin-bottom: 16px;
-      font-size: 17px;
+      font-size: 19px;
+    }
+
+    .panel-description {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
     .search-grid {
@@ -284,12 +291,6 @@
       font-size: 14px;
     }
 
-    .resource-card .status {
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
     .resource-card .muted {
       margin-top: auto;
       padding-top: 8px;
@@ -316,6 +317,58 @@
     .no-results p {
       margin-top: 8px;
       color: var(--muted);
+    }
+
+    .match-results {
+      margin-top: 22px;
+    }
+
+    .match-results h4 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .match-notice {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .match-card {
+      padding: 18px;
+      margin-top: 12px;
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .match-card h5 {
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .match-card p {
+      margin-top: 5px;
+      color: #4e596b;
+      font-size: 13px;
+    }
+
+    .match-card a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .match-label {
+      display: inline-block;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+      border-radius: 20px;
+      background: #e4f5eb;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .about-section {
@@ -387,6 +440,7 @@
       <a class="logo" href="#">StudentAid Navigator</a>
 
       <nav class="nav-links">
+        <a href="#personalFinder">Personal Finder</a>
         <a href="#search">Search</a>
         <a href="#resources">Scholarships</a>
         <a href="#about">About</a>
@@ -405,41 +459,32 @@
         that can help make your education more affordable.
       </p>
 
-      <a href="#search" class="primary-button">
-        Explore Opportunities
+      <a href="#personalFinder" class="primary-button">
+        Find Your Scholarships
       </a>
     </div>
   </section>
 
-  <main class="container" id="search">
+  <main class="container">
 
-    <div class="section-heading">
-      <h2>Find Financial Aid</h2>
-      <p>
-        Search and filter scholarship programs based on your needs.
+    <section class="search-panel" id="personalFinder">
+      <h3>Personalized Scholarship Finder</h3>
+
+      <p class="panel-description">
+        Enter your information to discover scholarship opportunities
+        that may match your profile.
       </p>
-    </div>
-
-    <section class="search-panel">
-      <h3>Search and Filter Programs</h3>
 
       <div class="search-grid">
 
-        <input
-          type="search"
-          id="keyword"
-          placeholder="Search scholarships, grants, or keywords..."
-          aria-label="Search by keyword"
-        >
-
-        <select id="stateFilter" aria-label="Filter by location">
-          <option value="">All Locations</option>
-          <option value="Nationwide">Nationwide</option>
+        <select id="profileState" aria-label="Your state">
+          <option value="">Select Your State</option>
           <option value="New Jersey">New Jersey</option>
+          <option value="Other">Other State</option>
         </select>
 
-        <select id="gradeFilter" aria-label="Filter by education level">
-          <option value="">All Education Levels</option>
+        <select id="profileGrade" aria-label="Your education level">
+          <option value="">Select Education Level</option>
           <option value="9">Grade 9</option>
           <option value="10">Grade 10</option>
           <option value="11">Grade 11</option>
@@ -447,30 +492,106 @@
           <option value="College">College Student</option>
         </select>
 
-        <select id="statusFilter" aria-label="Filter by application status">
-          <option value="">All Application Statuses</option>
-          <option value="open">Open</option>
-          <option value="closed">Closed</option>
-          <option value="check">Check Availability</option>
+        <input
+          type="number"
+          id="profileGPA"
+          placeholder="Unweighted GPA (0.0–4.0)"
+          min="0"
+          max="4"
+          step="0.01"
+          aria-label="Unweighted GPA on a 4.0 scale"
+        >
+
+        <select id="profileMajor" aria-label="Intended major">
+          <option value="">Select Intended Major</option>
+          <option value="Business">Business</option>
+          <option value="Finance">Finance</option>
+          <option value="Economics">Economics</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Other">Other Major</option>
+          <option value="Undecided">Undecided</option>
+        </select>
+
+        <select id="profileNeed" aria-label="Financial need">
+          <option value="">Select Financial Need</option>
+          <option value="Yes">I need financial assistance</option>
+          <option value="No">I do not need financial assistance</option>
+          <option value="Prefer not to say">Prefer not to say</option>
         </select>
 
       </div>
 
-      <div class="search-actions">
-        <p class="result-count" id="resultCount">
-          Loading programs...
-        </p>
+      <button type="button" id="matchButton" class="primary-button">
+        Find My Scholarships
+      </button>
 
-        <button class="reset-button" id="resetButton" type="button">
-          Reset Filters
-        </button>
-      </div>
+      <div id="matchResults" class="match-results" aria-live="polite"></div>
+
+      <p class="panel-description" style="margin-top: 15px; margin-bottom: 0;">
+        Recommendations are preliminary. Always confirm eligibility,
+        deadlines, and application requirements with the official provider.
+      </p>
     </section>
 
-    <section id="resources">
-      <div class="results-grid" id="resultsGrid">
-        <p>Loading scholarship programs...</p>
+    <section id="search">
+      <div class="section-heading">
+        <h2>Find Financial Aid</h2>
+        <p>Search and filter scholarship programs based on your needs.</p>
       </div>
+
+      <section class="search-panel">
+        <h3>Search and Filter Programs</h3>
+
+        <div class="search-grid">
+
+          <input
+            type="search"
+            id="keyword"
+            placeholder="Search scholarships, grants, or keywords..."
+            aria-label="Search by keyword"
+          >
+
+          <select id="stateFilter" aria-label="Filter by location">
+            <option value="">All Locations</option>
+            <option value="Nationwide">Nationwide</option>
+            <option value="New Jersey">New Jersey</option>
+          </select>
+
+          <select id="gradeFilter" aria-label="Filter by education level">
+            <option value="">All Education Levels</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+            <option value="College">College Student</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by application status">
+            <option value="">All Application Statuses</option>
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+            <option value="check">Check Availability</option>
+          </select>
+
+        </div>
+
+        <div class="search-actions">
+          <p class="result-count" id="resultCount">
+            Loading programs...
+          </p>
+
+          <button class="reset-button" id="resetButton" type="button">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <section id="resources">
+        <div class="results-grid" id="resultsGrid">
+          <p>Loading scholarship programs...</p>
+        </div>
+      </section>
     </section>
 
   </main>
