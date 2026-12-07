@@ -4,369 +4,510 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Find scholarships, grants, and college financial aid resources in the United States.">
-  <title>StudentAid Navigator | Scholarship Search</title>
+  <meta name="description" content="StudentAid Navigator helps students discover scholarships, grants, and financial aid opportunities.">
+  <title>StudentAid Navigator</title>
+
   <style>
-    :root {
-      --navy: #142b4a;
-      --blue: #2463a6;
-      --light: #f4f7fb;
-      --border: #dce4ee;
-      --text: #243247;
-      --muted: #64748b;
-      --white: #fff;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; }
+    :root {
+      --primary: #2457d6;
+      --primary-dark: #1944ad;
+      --background: #f5f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #687386;
+      --border: #e2e7f0;
+      --green: #16834a;
+      --red: #c43b3b;
+      --orange: #a76508;
+    }
 
     body {
-      margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--light);
+      background: var(--background);
       color: var(--text);
       line-height: 1.6;
     }
 
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1120px;
-      margin: auto;
-      padding: 17px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--navy);
-      font-size: 21px;
-      font-weight: 800;
+    a {
+      color: var(--primary);
       text-decoration: none;
     }
 
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    nav a:hover { color: var(--blue); }
-
-    .hero {
-      background: var(--navy);
-      color: white;
-      padding: 65px 22px 58px;
-    }
-
-    .hero-inner {
-      max-width: 1120px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: #b9d8ff;
-      font-size: 13px;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.15;
-      margin: 12px 0;
-    }
-
-    .hero p {
-      color: #dce8f6;
-      max-width: 680px;
-      font-size: 17px;
+    a:hover {
+      text-decoration: underline;
     }
 
     .container {
-      max-width: 1120px;
-      margin: 35px auto;
-      padding: 0 22px;
+      width: min(1120px, 92%);
+      margin: 0 auto;
     }
 
-    .search-panel, .resource-card, .info-panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      background: linear-gradient(135deg, #eaf0ff, #f8faff);
+      text-align: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 6px 13px;
+      margin-bottom: 18px;
+      border-radius: 30px;
+      background: #dce7ff;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      max-width: 780px;
+      margin: 0 auto 18px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 23px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+    }
+
+    .primary-button:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 55px 0 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 7px;
+      font-size: 29px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
     }
 
     .search-panel {
-      padding: 24px;
-      margin-top: -5px;
+      padding: 25px;
+      margin-bottom: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(20, 40, 80, 0.04);
     }
 
-    h2 {
-      color: var(--navy);
-      margin-top: 0;
-      font-size: 25px;
+    .search-panel h3 {
+      margin-bottom: 16px;
+      font-size: 17px;
     }
 
     .search-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 13px;
-      margin-top: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    input, select {
+    .search-grid input,
+    .search-grid select {
       width: 100%;
+      min-width: 0;
       padding: 13px 14px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       border-radius: 8px;
       background: white;
       color: var(--text);
-      font-size: 15px;
-      min-width: 0;
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid #93c5fd;
-      border-color: var(--blue);
-    }
-
-    .filter-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 15px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: 0;
-      background: var(--blue);
-      color: white;
-      padding: 10px 17px;
-      border-radius: 8px;
       font-size: 14px;
-      cursor: pointer;
     }
 
-    button:hover { background: var(--navy); }
-
-    .reset {
-      background: #e8eef6;
-      color: var(--navy);
+    .search-grid input:focus,
+    .search-grid select:focus {
+      outline: 2px solid #b7caff;
+      border-color: var(--primary);
     }
 
-    .results-heading {
+    .search-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin: 35px 0 18px;
+      gap: 15px;
+      margin-top: 18px;
       flex-wrap: wrap;
     }
 
-    .results-heading h2 { margin: 0; }
-
-    #resultCount {
+    .result-count {
       color: var(--muted);
       font-size: 14px;
+      font-weight: 600;
+    }
+
+    .reset-button {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .reset-button:hover {
+      background: #f0f3f9;
     }
 
     .results-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .resource-card {
-      padding: 21px;
       display: flex;
       flex-direction: column;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(20, 40, 80, 0.08);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .tag {
       display: inline-block;
-      background: #eaf2fc;
-      color: #24578d;
       padding: 4px 9px;
       border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin: 0 5px 8px 0;
+      background: #edf2ff;
+      color: #3156a5;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-tag.open {
+      background: #e4f5eb;
+      color: var(--green);
+    }
+
+    .status-tag.closed {
+      background: #fdeaea;
+      color: var(--red);
+    }
+
+    .status-tag.check {
+      background: #fff2df;
+      color: var(--orange);
     }
 
     .resource-card h3 {
-      color: var(--navy);
+      margin-bottom: 10px;
       font-size: 19px;
-      margin: 5px 0 9px;
+      line-height: 1.35;
     }
 
     .resource-card p {
-      margin: 6px 0;
-      font-size: 14px;
-    }
-
-    .resource-card .muted {
-      color: var(--muted);
+      margin-bottom: 10px;
+      color: #4e596b;
       font-size: 13px;
+      overflow-wrap: anywhere;
     }
 
     .resource-card .award {
-      font-weight: bold;
-      color: #1d5d43;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14px;
     }
 
     .resource-card .status {
-      color: #8a5410;
-      font-size: 13px;
-      font-weight: bold;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .resource-card .muted {
+      margin-top: auto;
+      padding-top: 8px;
+      color: #8791a2;
+      font-size: 11px;
     }
 
     .resource-card a {
       display: inline-block;
-      color: var(--blue);
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: auto;
-      padding-top: 17px;
+      margin-top: 15px;
+      font-size: 13px;
+      font-weight: 700;
     }
-
-    .resource-card a:hover { text-decoration: underline; }
 
     .no-results {
       grid-column: 1 / -1;
+      padding: 50px 20px;
       text-align: center;
       background: white;
       border: 1px solid var(--border);
-      padding: 35px;
       border-radius: 12px;
+    }
+
+    .no-results p {
+      margin-top: 8px;
       color: var(--muted);
     }
 
-    .info-panel {
-      margin-top: 35px;
-      padding: 23px;
+    .about-section {
+      padding: 55px 0;
+      background: white;
+      border-top: 1px solid var(--border);
     }
 
-    .info-panel p {
+    .about-content {
+      max-width: 760px;
+    }
+
+    .about-content h2 {
+      margin-bottom: 15px;
+      font-size: 27px;
+    }
+
+    .about-content p {
+      margin-bottom: 12px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 15px;
     }
 
     footer {
-      margin-top: 55px;
-      padding: 30px 22px;
-      background: var(--navy);
-      color: #dce8f6;
+      padding: 25px 0;
+      background: #172033;
+      color: #d3d9e5;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    footer a {
-      color: white;
-      text-decoration: none;
+    @media (max-width: 850px) {
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 760px) {
-      .search-grid { grid-template-columns: 1fr; }
-      .results-grid { grid-template-columns: 1fr; }
-      .nav { align-items: flex-start; flex-direction: column; }
-      nav a { margin: 0 14px 0 0; }
-      .hero { padding: 48px 22px; }
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 15px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      .search-grid,
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-panel {
+        padding: 18px;
+      }
     }
   </style>
-  <script src="scholarships.js" defer></script>
-  <script src="app.js" defer></script>
 </head>
+
 <body>
+
   <header>
-    <div class="nav">
-      <a class="brand" href="#">StudentAid Navigator</a>
-      <nav>
+    <div class="container navbar">
+      <a class="logo" href="#">StudentAid Navigator</a>
+
+      <nav class="nav-links">
         <a href="#search">Search</a>
-        <a href="#results">Scholarships</a>
+        <a href="#resources">Scholarships</a>
         <a href="#about">About</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">College Financial Aid Directory</div>
-      <h1>Find Financial Aid for Your Future</h1>
-      <p>Search scholarships, federal grants, and state financial assistance programs. Explore opportunities and visit official providers for current requirements.</p>
+    <div class="container">
+      <span class="hero-label">STUDENT FINANCIAL AID DIRECTORY</span>
+
+      <h1>Find Scholarships and Financial Aid Opportunities</h1>
+
+      <p>
+        Discover scholarships, grants, and financial aid resources
+        that can help make your education more affordable.
+      </p>
+
+      <a href="#search" class="primary-button">
+        Explore Opportunities
+      </a>
     </div>
   </section>
 
-  <main class="container">
-    <section class="search-panel" id="search">
-      <h2>Search Financial Aid</h2>
-      <p>Search by program name, eligibility, location, or education level.</p>
+  <main class="container" id="search">
+
+    <div class="section-heading">
+      <h2>Find Financial Aid</h2>
+      <p>
+        Search and filter scholarship programs based on your needs.
+      </p>
+    </div>
+
+    <section class="search-panel">
+      <h3>Search and Filter Programs</h3>
 
       <div class="search-grid">
-        <input id="keyword" type="search" placeholder="Search scholarships, grants, eligibility...">
-        <select id="stateFilter">
+
+        <input
+          type="search"
+          id="keyword"
+          placeholder="Search scholarships, grants, or keywords..."
+          aria-label="Search by keyword"
+        >
+
+        <select id="stateFilter" aria-label="Filter by location">
           <option value="">All Locations</option>
           <option value="Nationwide">Nationwide</option>
           <option value="New Jersey">New Jersey</option>
         </select>
-        <select id="gradeFilter">
-          
-<select id="statusFilter">
-  <option value="">All Application Statuses</option>
-  <option value="open">Open</option>
-  <option value="closed">Closed</option>
-  <option value="check">Check Availability</option>
-</select>
 
+        <select id="gradeFilter" aria-label="Filter by education level">
           <option value="">All Education Levels</option>
           <option value="9">Grade 9</option>
           <option value="10">Grade 10</option>
           <option value="11">Grade 11</option>
-          <option value="12">High School Senior</option>
+          <option value="12">Grade 12</option>
           <option value="College">College Student</option>
         </select>
+
+        <select id="statusFilter" aria-label="Filter by application status">
+          <option value="">All Application Statuses</option>
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+          <option value="check">Check Availability</option>
+        </select>
+
       </div>
 
-      <div class="filter-actions">
-        <span id="resultCount" aria-live="polite">Loading programs...</span>
-        <button class="reset" id="resetButton" type="button">Reset Filters</button>
+      <div class="search-actions">
+        <p class="result-count" id="resultCount">
+          Loading programs...
+        </p>
+
+        <button class="reset-button" id="resetButton" type="button">
+          Reset Filters
+        </button>
       </div>
     </section>
 
-    <section id="results">
-      <div class="results-heading">
-        <h2>Scholarship and Aid Database</h2>
-        <span id="databaseNote">Official starting points</span>
-      </div>
+    <section id="resources">
       <div class="results-grid" id="resultsGrid">
-        <div class="no-results">Loading financial aid programs...</div>
+        <p>Loading scholarship programs...</p>
       </div>
     </section>
 
-    <section class="info-panel" id="about">
-      <h2>About This Database</h2>
-      <p>StudentAid Navigator is an independent educational project. It is not affiliated with the U.S. Department of Education, any state government, or any scholarship provider.</p>
-      <p>Program information can change. Award amounts, eligibility, application periods, and deadlines must be confirmed with the official provider before applying.</p>
-      <p>This directory is an initial collection of selected programs and search resources. It is not a complete scholarship database and does not guarantee eligibility or awards.</p>
-      <p>Data is stored in a separate JavaScript file so the directory can be updated as new verified opportunities are added.</p>
-    </section>
   </main>
 
+  <section class="about-section" id="about">
+    <div class="container about-content">
+      <h2>About StudentAid Navigator</h2>
+
+      <p>
+        StudentAid Navigator is a student-focused directory designed
+        to make scholarship and financial aid information easier to find.
+      </p>
+
+      <p>
+        The platform brings together scholarship programs, government
+        grants, and other educational funding resources in one place.
+      </p>
+
+      <p>
+        Information may change. Students should always visit the
+        official program website to confirm eligibility requirements,
+        deadlines, and application details.
+      </p>
+    </div>
+  </section>
+
   <footer>
-    <strong>StudentAid Navigator</strong>
-    <p>Making financial aid information easier to find.</p>
-    <p>
-      <a href="https://studentaid.gov/">Federal Student Aid</a> |
-      <a href="https://www.hesaa.org/">New Jersey HESAA</a> |
-      <a href="https://www.careeronestop.org/">CareerOneStop</a>
-    </p>
-    <p>Open-source educational project · © 2026 StudentAid Navigator</p>
+    <div class="container">
+      <p>
+        © 2026 StudentAid Navigator. Built to help students discover
+        educational funding opportunities.
+      </p>
+    </div>
   </footer>
+
+  <script src="scholarships.js"></script>
+  <script src="app.js"></script>
+
 </body>
 </html>
