@@ -281,6 +281,10 @@ function renderMatches() {
   if (!matchResults) return;
   const profile = getStudentProfile();
 
+  if (profile.major) {
+    // Current records do not contain structured major restrictions, so major is not used to exclude programs.
+  }
+
   if (!profile.state || !profile.grade) {
     matchResults.innerHTML = '<div class="no-results"><h4>Complete Required Information</h4><p>Select your state and education level before searching.</p></div>';
     return;
@@ -296,11 +300,27 @@ function renderMatches() {
   const evaluated = programs.filter(function (p) { return !isSearchDirectory(p); }).map(function (p) {
     return {program:p,evaluation:evaluateProgram(p,profile)};
   });
-  const matches = evaluated.filter(function (item) { return !item.evaluation.excluded; });
-  const excluded = evaluated.filter(function (item) { return item.evaluation.excluded; });
+  const closed = evaluated.filter(function (item) {
+    return getAvailability(item.program) === "closed";
+  });
+  const matches = evaluated.filter(function (item) {
+    return !item.evaluation.excluded && getAvailability(item.program) !== "closed";
+  });
+  const excluded = evaluated.filter(function (item) {
+    return item.evaluation.excluded && getAvailability(item.program) !== "closed";
+  });
 
   const matchHTML = matches.map(function (item) {
     return renderPotentialCard(item.program,item.evaluation);
+  }).join("");
+
+  const closedHTML = closed.map(function (item) {
+    return '<article class="match-card"><span class="match-label">Application Closed — Past Deadline</span>' +
+      '<h5>' + escapeHTML(item.program.name) + '</h5>' +
+      '<p><strong>Deadline:</strong> ' + escapeHTML(item.program.deadline) + '</p>' +
+      '<p><strong>Eligibility:</strong> ' + escapeHTML(item.program.eligibility) + '</p>' +
+      '<p>This opportunity is not currently counted as a potential match because its listed application period has ended. Check the official provider for the next cycle.</p>' +
+      '<a href="' + escapeHTML(safeURL(item.program.url)) + '" target="_blank" rel="noopener noreferrer">Check Next Application Cycle →</a></article>';
   }).join("");
 
   const excludedHTML = excluded.map(function (item) {
@@ -326,6 +346,9 @@ function renderMatches() {
     '<h4>Not Matched to Your Current Profile (' + excluded.length + ')</h4>' +
     '<p class="match-notice">These programs have at least one profile detail that conflicts with a listed requirement. Review the official rules before ruling out an opportunity.</p>' +
     (excludedHTML || "<p>No programs were excluded based on the information provided.</p>") +
+    '<h4>Closed or Past-Deadline Opportunities (' + closed.length + ')</h4>' +
+    '<p class="match-notice">These opportunities are shown for reference only and are not counted as current potential matches. Check the provider for the next application cycle.</p>' +
+    (closedHTML || "<p>No closed programs are listed in the current directory.</p>") +
     '<h4>Scholarship Search Directories (' + directories.length + ')</h4>' +
     '<p class="match-notice">These are databases for finding other scholarships, not individual scholarships or confirmed awards. Their results are not counted as potential matches above.</p>' +
     directoryHTML;
