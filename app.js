@@ -7,13 +7,13 @@ const resetButton = document.getElementById("resetButton");
 const resultsGrid = document.getElementById("resultsGrid");
 const resultCount = document.getElementById("resultCount");
 
-const profileState = document.getElementById("profileState");
-const profileGrade = document.getElementById("profileGrade");
-const profileGPA = document.getElementById("profileGPA");
-const profileMajor = document.getElementById("profileMajor");
-const profileNeed = document.getElementById("profileNeed");
 const matchButton = document.getElementById("matchButton");
 const matchResults = document.getElementById("matchResults");
+
+function getValue(id) {
+  const element = document.getElementById(id);
+  return element ? element.value.trim() : "";
+}
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function (character) {
@@ -31,9 +31,7 @@ function escapeHTML(value) {
 function safeURL(value) {
   try {
     const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol)
-      ? url.href
-      : "#";
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
   } catch {
     return "#";
   }
@@ -51,7 +49,7 @@ function getAvailability(program) {
   }
 
   if (
-    status === "open" ||
+    status.includes("open") ||
     status.includes("accepting applications")
   ) {
     return "open";
@@ -66,13 +64,19 @@ function getAvailabilityLabel(availability) {
   return "Check Availability";
 }
 
+/* ---------------------------------
+   SCHOLARSHIP SEARCH AND FILTER
+---------------------------------- */
+
 function renderResults() {
+  if (!resultsGrid || !resultCount) return;
+
   const programs = window.scholarships || [];
 
-  const keyword = keywordInput.value.trim().toLowerCase();
-  const selectedState = stateFilter.value;
-  const selectedGrade = gradeFilter.value;
-  const selectedStatus = statusFilter.value;
+  const keyword = keywordInput ? keywordInput.value.trim().toLowerCase() : "";
+  const selectedState = stateFilter ? stateFilter.value : "";
+  const selectedGrade = gradeFilter ? gradeFilter.value : "";
+  const selectedStatus = statusFilter ? statusFilter.value : "";
 
   const filtered = programs.filter(function (program) {
     const searchableText = [
@@ -178,217 +182,415 @@ function renderResults() {
   }).join("");
 }
 
-function getMinimumGPA(program) {
-  const text = String(program.eligibility || "");
+if (keywordInput) keywordInput.addEventListener("input", renderResults);
+if (stateFilter) stateFilter.addEventListener("change", renderResults);
+if (gradeFilter) gradeFilter.addEventListener("change", renderResults);
+if (statusFilter) statusFilter.addEventListener("change", renderResults);
 
-  const patterns = [
-    /at least\s+(?:a\s+)?(\d(?:\.\d{1,2})?)\s*(?:unweighted\s+)?GPA/i,
-    /minimum\s+(?:unweighted\s+)?GPA\s+(?:of\s+)?(\d(?:\.\d{1,2})?)/i,
-    /GPA\s+of\s+(\d(?:\.\d{1,2})?)\s+or higher/i
-  ];
+if (resetButton) {
+  resetButton.addEventListener("click", function () {
+    if (keywordInput) keywordInput.value = "";
+    if (stateFilter) stateFilter.value = "";
+    if (gradeFilter) gradeFilter.value = "";
+    if (statusFilter) statusFilter.value = "";
+    renderResults();
+  });
+}
 
-  for (const pattern of patterns) {
-    const match = text.match(pattern);
-    if (match) return Number(match[1]);
-  }
+/* ---------------------------------
+   PERSONALIZED SCHOLARSHIP FINDER
+---------------------------------- */
 
+function getStudentProfile() {
+  return {
+    state: getValue("profileState"),
+    grade: getValue("profileGrade"),
+    gpa: getValue("profileGPA"),
+    major: getValue("profileMajor"),
+    need: getValue("profileNeed"),
+    citizenship: getValue("profileCitizenship"),
+    collegePlan: getValue("profileCollegePlan"),
+    rank: getValue("profileRank"),
+    njResident: getValue("profileNJResident"),
+    njbest: getValue("profileNJBEST")
+  };
+}
+
+function isNewJerseyStudent(profile) {
+  return (
+    profile.state === "New Jersey" ||
+    profile.njResident === "Yes"
+  );
+}
+
+function getRankNumber(rank) {
+  if (rank === "Top 5%") return 5;
+  if (rank === "Top 10%") return 10;
+  if (rank === "Top 15%") return 15;
   return null;
 }
 
-function findMatches() {
-  const programs = window.scholarships || [];
+function addIssue(issues, issue) {
+  if (!issues.includes(issue)) {
+    issues.push(issue);
+  }
+}
 
-  const state = profileState.value;
-  const grade = profileGrade.value;
-  const gpaValue = profileGPA.value.trim();
-  const major = profileMajor.value;
-  const need = profileNeed.value;
+function evaluateProgram(program, profile) {
+  const text = String(program.eligibility || "").toLowerCase();
+  const id = String(program.id || "");
+  const grades = program.grades || [];
 
-  matchResults.innerHTML = "";
+  const reasons = [];
+  const warnings = [];
+  let excluded = false;
 
-  if (!state || !grade) {
+  function reject(reason) {
+    excluded = true;
+    addIssue(reasons, reason);
+  }
+
+  function warn(reason) {
+    addIssue(warnings, reason);
+  }
+
+  /* Education level */
+  if (profile.grade && grades.length && !grades.includes(profile.grade)) {
+    reject("Your current education level does not match this program.");
+  }
+
+  /* New Jersey residency */
+  const requiresNJ =
+    text.includes("new jersey resident") ||
+    text.includes("new jersey residents") ||
+    id === "nj-stars" ||
+    id === "nj-stars-ii" ||
+    id === "nj-tuition-aid-grant" ||
+    id === "garden-state-guarantee" ||
+    id === "nj-governor-urban" ||
+    id === "njbest-529" ||
+    id === "nj-governor-vocations";
+
+  if (requiresNJ) {
+    if (profile.njResident === "No" || profile.state === "Other") {
+      reject("This program requires New Jersey residency.");
+    } else if (
+      profile.njResident !== "Yes" &&
+      profile.state !== "New Jersey"
+    ) {
+      warn("Confirm New Jersey residency requirements.");
+    }
+  }
+
+  /* Citizenship and eligible status */
+  const requiresEligibleStatus =
+    text.includes("citizenship") ||
+    text.includes("eligible-status") ||
+    text.includes("eligible status") ||
+    id === "federal-pell-grant" ||
+    id === "federal-work-study";
+
+  if (requiresEligibleStatus) {
+    if (
+      profile.citizenship === "Other" ||
+      profile.citizenship === "Other Status"
+    ) {
+      reject("Your selected status may not meet federal or program eligibility rules.");
+    } else if (!profile.citizenship) {
+      warn("Confirm citizenship or eligible immigration status.");
+    } else {
+      warn("Verify the exact citizenship or eligible-status rules with the provider.");
+    }
+  }
+
+  /* GPA requirements */
+  const gpa = profile.gpa === "" ? null : Number(profile.gpa);
+
+  if (
+    id === "coca-cola-scholars" ||
+    id === "nj-governor-urban"
+  ) {
+    if (gpa !== null && gpa < 3.0) {
+      reject("This program lists a minimum GPA of 3.0.");
+    } else if (gpa === null) {
+      warn("Enter your unweighted GPA to check the minimum GPA requirement.");
+    }
+  }
+
+  if (id === "jack-kent-cooke-college") {
+    if (gpa !== null && gpa < 3.75) {
+      reject("The listed minimum GPA for this scholarship is 3.75.");
+    } else if (gpa === null) {
+      warn("A minimum unweighted GPA of 3.75 is listed.");
+    }
+  }
+
+  /* Class rank */
+  if (id === "nj-stars") {
+    const rank = getRankNumber(profile.rank);
+
+    if (profile.rank === "Other") {
+      reject("NJ STARS requires a class rank within the top 15%.");
+    } else if (rank === null) {
+      warn("Confirm whether your class rank is within the top 15%.");
+    }
+  }
+
+  if (id === "nj-governor-urban") {
+    const rank = getRankNumber(profile.rank);
+
+    if (profile.rank === "Other") {
+      reject("The Governor's Urban Scholarship lists a top 5% class-rank requirement.");
+    } else if (rank === null || rank > 5) {
+      warn("This program lists a top 5% class-rank requirement.");
+    }
+  }
+
+  /* NJBEST account */
+  if (id === "njbest-529") {
+    if (profile.njbest === "No") {
+      reject("An eligible NJBEST 529 account is required.");
+    } else if (profile.njbest !== "Yes") {
+      warn("Confirm whether you are the beneficiary of an eligible NJBEST 529 account.");
+    }
+  }
+
+  /* College plan */
+  if (id === "nj-stars-ii") {
+    if (profile.collegePlan === "Four-Year") {
+      warn("This program requires prior NJ STARS participation and an associate degree before transfer.");
+    } else if (profile.collegePlan !== "Two-Year") {
+      warn("This program is intended for eligible NJ STARS students transferring from a county college.");
+    }
+  }
+
+  if (id === "garden-state-guarantee") {
+    if (profile.collegePlan === "Two-Year") {
+      reject("This program is for eligible students attending participating public four-year colleges.");
+    } else if (!profile.collegePlan) {
+      warn("Confirm that your college is a participating New Jersey public four-year institution.");
+    }
+  }
+
+  if (id === "jack-kent-cooke-college") {
+    if (profile.collegePlan === "Two-Year") {
+      reject("This scholarship is for students planning to attend a four-year college.");
+    } else if (profile.collegePlan !== "Four-Year") {
+      warn("Confirm your plan to attend an accredited four-year college.");
+    }
+  }
+
+  /* Financial need */
+  const needBased =
+    text.includes("financial need") ||
+    text.includes("need-based") ||
+    text.includes("need based") ||
+    id === "federal-pell-grant" ||
+    id === "federal-work-study" ||
+    id === "nj-tuition-aid-grant" ||
+    id === "garden-state-guarantee" ||
+    id === "jack-kent-cooke-college";
+
+  if (needBased) {
+    if (
+      profile.need === "No" ||
+      profile.need === "I do not need financial assistance"
+    ) {
+      warn("This opportunity considers financial need. Your financial eligibility may be limited.");
+    } else if (!profile.need) {
+      warn("Financial need has not been confirmed.");
+    }
+  }
+
+  /* Major or field of study */
+  if (id === "nj-governor-vocations") {
+    if (
+      profile.major &&
+      profile.major !== "Undecided" &&
+      !["Construction", "Engineering"].includes(profile.major)
+    ) {
+      warn("This scholarship is for eligible construction-related education programs. Confirm whether your intended program qualifies.");
+    } else {
+      warn("Confirm that your intended program is construction-related and meets the provider's requirements.");
+    }
+  }
+
+  /* Program-specific requirements that cannot be confirmed from this profile */
+  if (id === "nj-governor-urban") {
+    warn("You must also live in one of the program's designated municipalities.");
+  }
+
+  if (id === "nj-stars") {
+    warn("Additional course, residency, and enrollment requirements apply.");
+  }
+
+  if (id === "nj-stars-ii") {
+    warn("Prior NJ STARS participation and an eligible associate degree are required.");
+  }
+
+  if (id === "nj-tuition-aid-grant") {
+    warn("An eligible New Jersey college, enrollment status, and financial-aid application are required.");
+  }
+
+  if (id === "garden-state-guarantee") {
+    warn("Income limits and participating-college requirements apply.");
+  }
+
+  if (id === "federal-work-study") {
+    warn("You must attend a participating college and receive a work-study award.");
+  }
+
+  if (id === "nj-governor-vocations") {
+    warn("Additional program, school, and applicant eligibility requirements apply.");
+  }
+
+  if (id === "coca-cola-scholars") {
+    warn("Confirm the program's citizenship, leadership, and application requirements.");
+  }
+
+  if (id === "jack-kent-cooke-college") {
+    warn("Test-score, financial-need, and other application requirements must also be checked.");
+  }
+
+  if (id === "njbest-529") {
+    warn("The account, beneficiary, and qualified-use rules must be confirmed.");
+  }
+
+  if (
+    id === "careeronestop" ||
+    id === "collegeboard-bigfuture"
+  ) {
+    warn("This is a search directory. Individual scholarships have separate eligibility requirements.");
+  }
+
+  if (id === "ns hss-pathfinder") {
+    warn("Confirm the degree type and current application requirements.");
+  }
+
+  return {
+    excluded,
+    reasons,
+    warnings
+  };
+}
+
+function getMatchCategory(evaluation) {
+  if (evaluation.excluded) {
+    return "Not a Match";
+  }
+
+  return "Potential Match — Verify Requirements";
+}
+
+function renderMatches() {
+  if (!matchResults) return;
+
+  const profile = getStudentProfile();
+
+  if (!profile.state || !profile.grade) {
     matchResults.innerHTML = `
-      <p>Please select your state and education level first.</p>
+      <div class="no-results">
+        <h4>Complete Required Information</h4>
+        <p>Please select your state and education level before searching.</p>
+      </div>
     `;
     return;
   }
 
-  let gpa = null;
+  const programs = window.scholarships || [];
 
-  if (gpaValue !== "") {
-    gpa = Number(gpaValue);
-
-    if (!Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
-      matchResults.innerHTML = `
-        <p>Please enter a valid unweighted GPA between 0.0 and 4.0.</p>
-      `;
-      return;
-    }
+  if (programs.length === 0) {
+    matchResults.innerHTML = `
+      <div class="no-results">
+        <h4>No scholarship data found</h4>
+        <p>Please check that scholarships.js is loaded correctly.</p>
+      </div>
+    `;
+    return;
   }
 
-  const matches = [];
-
-  programs.forEach(function (program) {
-    const grades = program.grades || [];
-
-    const isNationwide = program.state === "Nationwide";
-    const isStateMatch =
-      state === "New Jersey"
-        ? isNationwide || program.state === "New Jersey"
-        : isNationwide;
-
-    if (!isStateMatch || !grades.includes(grade)) return;
-
-    const minimumGPA = getMinimumGPA(program);
-
-    if (minimumGPA !== null && gpa !== null && gpa < minimumGPA) {
-      return;
-    }
-
-    let score = 0;
-    const reasons = [];
-
-    if (program.state === state) {
-      score += 3;
-      reasons.push("Location matches your selected state");
-    } else if (isNationwide) {
-      score += 2;
-      reasons.push("Available nationwide");
-    }
-
-    score += 3;
-    reasons.push("Education level matches");
-
-    if (minimumGPA !== null) {
-      if (gpa !== null) {
-        score += 2;
-        reasons.push("Your GPA meets the stated minimum");
-      } else {
-        reasons.push("GPA requirement needs to be checked");
-      }
-    }
-
-    const eligibilityText =
-      String(program.eligibility || "").toLowerCase();
-
-    const needBased =
-      eligibilityText.includes("need-based") ||
-      eligibilityText.includes("financial need");
-
-    if (need === "Yes" && needBased) {
-      score += 2;
-      reasons.push("Program mentions financial need");
-    }
-
-    const supportedMajors = program.majors || [];
-
-    if (
-      major &&
-      major !== "Other" &&
-      major !== "Undecided" &&
-      supportedMajors.some(function (item) {
-        return String(item).toLowerCase() === major.toLowerCase();
-      })
-    ) {
-      score += 2;
-      reasons.push("Major matches program data");
-    }
-
-    if (
-      major &&
-      major !== "Other" &&
-      major !== "Undecided" &&
-      supportedMajors.length === 0
-    ) {
-      reasons.push("Major-specific eligibility has not been recorded");
-    }
-
-    matches.push({
+  const evaluated = programs.map(function (program) {
+    return {
       program,
-      score,
-      reasons,
-      minimumGPA
-    });
+      evaluation: evaluateProgram(program, profile)
+    };
   });
 
+  const matches = evaluated.filter(function (item) {
+    return !item.evaluation.excluded;
+  });
+
+  const excludedCount = evaluated.length - matches.length;
+
   matches.sort(function (a, b) {
-    const statusOrder = {
-      open: 0,
-      check: 1,
-      closed: 2
-    };
-
-    const statusDifference =
-      statusOrder[getAvailability(a.program)] -
-      statusOrder[getAvailability(b.program)];
-
-    return statusDifference || b.score - a.score;
+    return a.program.name.localeCompare(b.program.name);
   });
 
   if (matches.length === 0) {
     matchResults.innerHTML = `
-      <h4>No potential matches found</h4>
-      <p>Try changing your profile information. This does not mean you are ineligible for every scholarship.</p>
+      <div class="no-results">
+        <h4>No potential matches found</h4>
+        <p>Try reviewing your profile information or searching the full directory.</p>
+      </div>
     `;
     return;
   }
 
+  const cards = matches.map(function (item) {
+    const program = item.program;
+    const evaluation = item.evaluation;
+    const url = safeURL(program.url);
+
+    const warningsHTML = evaluation.warnings.length
+      ? `
+        <p><strong>Items to verify:</strong></p>
+        <ul>
+          ${evaluation.warnings.map(function (warning) {
+            return `<li>${escapeHTML(warning)}</li>`;
+          }).join("")}
+        </ul>
+      `
+      : "";
+
+    return `
+      <article class="match-card">
+        <span class="match-label">
+          ${getMatchCategory(evaluation)}
+        </span>
+
+        <h5>${escapeHTML(program.name)}</h5>
+
+        <p><strong>Category:</strong> ${escapeHTML(program.category)}</p>
+        <p><strong>Potential award:</strong> ${escapeHTML(program.award)}</p>
+        <p><strong>Deadline:</strong> ${escapeHTML(program.deadline)}</p>
+        <p><strong>Eligibility:</strong> ${escapeHTML(program.eligibility)}</p>
+
+        ${warningsHTML}
+
+        <a href="${escapeHTML(url)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          Check Official Requirements →
+        </a>
+      </article>
+    `;
+  }).join("");
+
   matchResults.innerHTML = `
-    <h4>${matches.length} Potential Matches</h4>
+    <h4>${matches.length} Potential Matches Found</h4>
+
     <p class="match-notice">
-      These are preliminary matches based on the information currently
-      stored in the database. They are not confirmed eligibility decisions.
-      Some requirements, including citizenship, residency, income,
-      and GPA, may need separate verification.
+      ${excludedCount} programs were excluded based on information in your profile.
+      Potential matches are not confirmed awards. Review every requirement with the official provider.
     </p>
-    ${matches.map(function (item) {
-      const program = item.program;
-      const availability = getAvailability(program);
 
-      return `
-        <article class="match-card">
-          <span class="match-label">
-            ${getAvailabilityLabel(availability)}
-          </span>
-
-          <h5>${escapeHTML(program.name)}</h5>
-
-          <p><strong>Award:</strong> ${escapeHTML(program.award)}</p>
-
-          <p><strong>Deadline:</strong> ${escapeHTML(program.deadline)}</p>
-
-          <p><strong>Why it appeared:</strong>
-            ${escapeHTML(item.reasons.join("; "))}
-          </p>
-
-          <p><strong>Eligibility:</strong>
-            ${escapeHTML(program.eligibility)}
-          </p>
-
-          <a href="${escapeHTML(safeURL(program.url))}"
-             target="_blank"
-             rel="noopener noreferrer">
-            Check Official Requirements →
-          </a>
-        </article>
-      `;
-    }).join("")}
+    ${cards}
   `;
 }
 
-keywordInput.addEventListener("input", renderResults);
-stateFilter.addEventListener("change", renderResults);
-gradeFilter.addEventListener("change", renderResults);
-statusFilter.addEventListener("change", renderResults);
+if (matchButton) {
+  matchButton.addEventListener("click", renderMatches);
+}
 
-resetButton.addEventListener("click", function () {
-  keywordInput.value = "";
-  stateFilter.value = "";
-  gradeFilter.value = "";
-  statusFilter.value = "";
-  renderResults();
-});
-
-matchButton.addEventListener("click", findMatches);
-
+/* Initial page load */
 renderResults();
