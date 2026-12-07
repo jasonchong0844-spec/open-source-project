@@ -4,442 +4,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Find scholarships, grants, and financial aid opportunities with StudentAid Navigator.">
-  <title>StudentAid Navigator</title>
+  <meta name="description" content="Find scholarships, grants, and financial aid opportunities across the United States.">
+  <title>StudentAid Navigator | Find Scholarships</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --navy: #142b4a;
+      --blue: #2463a6;
+      --light-blue: #eaf2fb;
+      --background: #f5f7fa;
+      --white: #ffffff;
+      --text: #253247;
+      --muted: #68778b;
+      --border: #dce3ec;
+      --green: #18794e;
+      --red: #b42318;
+      --radius: 12px;
     }
 
-    :root {
-      --primary: #2457d6;
-      --primary-dark: #1944ad;
-      --background: #f5f7fb;
-      --surface: #ffffff;
-      --text: #172033;
-      --muted: #687386;
-      --border: #e2e7f0;
-      --green: #16834a;
-      --red: #c43b3b;
-      --orange: #a76508;
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
+      margin: 0;
       font-family: Arial, Helvetica, sans-serif;
       background: var(--background);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      color: var(--blue);
     }
 
     .container {
       width: min(1120px, 92%);
-      margin: 0 auto;
+      margin: auto;
     }
 
     header {
-      background: var(--surface);
+      background: var(--white);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .navbar {
-      min-height: 72px;
+      min-height: 68px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
     }
 
-    .logo {
-      color: var(--primary);
+    .brand {
+      color: var(--navy);
       font-size: 21px;
       font-weight: 800;
+      text-decoration: none;
     }
 
-    .nav-links {
+    nav {
       display: flex;
-      gap: 24px;
       flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 600;
+      gap: 22px;
     }
 
-    .nav-links a {
+    nav a {
+      text-decoration: none;
       color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--blue);
     }
 
     .hero {
-      padding: 76px 0 64px;
-      background: linear-gradient(135deg, #eaf0ff, #f8faff);
-      text-align: center;
+      background: linear-gradient(120deg, #142b4a, #285b91);
+      color: white;
+      padding: 76px 0;
     }
 
-    .hero-label {
-      display: inline-block;
-      padding: 6px 13px;
-      margin-bottom: 18px;
-      border-radius: 30px;
-      background: #dce7ff;
-      color: var(--primary-dark);
+    .eyebrow {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      opacity: 0.8;
     }
 
     .hero h1 {
-      max-width: 780px;
-      margin: 0 auto 18px;
-      font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.12;
-      letter-spacing: -1.5px;
+      max-width: 700px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 14px 0;
     }
 
     .hero p {
       max-width: 650px;
-      margin: 0 auto;
-      color: var(--muted);
+      color: #e1eaf5;
       font-size: 17px;
     }
 
     .primary-button {
       display: inline-block;
-      margin-top: 20px;
+      background: white;
+      color: var(--navy);
       padding: 13px 23px;
-      border: 0;
       border-radius: 8px;
-      background: var(--primary);
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .primary-button:hover {
-      background: var(--primary-dark);
       text-decoration: none;
+      font-weight: 700;
+      margin-top: 15px;
     }
 
     main {
-      padding: 55px 0 70px;
+      padding: 35px 0 65px;
     }
 
-    .section-heading {
-      margin-bottom: 24px;
+    section {
+      scroll-margin-top: 90px;
+      margin-bottom: 35px;
     }
 
-    .section-heading h2 {
-      margin-bottom: 7px;
-      font-size: 29px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .search-panel {
-      padding: 25px;
-      margin-bottom: 30px;
-      background: var(--surface);
+    .panel {
+      background: white;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 5px 20px rgba(20, 40, 80, 0.04);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 3px 12px rgba(20, 43, 74, 0.04);
     }
 
-    .search-panel h3 {
-      margin-bottom: 16px;
-      font-size: 19px;
+    h2 {
+      color: var(--navy);
+      font-size: 25px;
+      margin: 0 0 8px;
     }
 
-    .panel-description {
-      margin-bottom: 18px;
+    h3 {
+      color: var(--navy);
+    }
+
+    .section-description {
       color: var(--muted);
-      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 25px;
     }
 
-    .search-grid {
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 18px;
     }
 
-    .search-grid input,
-    .search-grid select {
-      width: 100%;
-      min-width: 0;
-      padding: 13px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: white;
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .search-grid input:focus,
-    .search-grid select:focus {
-      outline: 2px solid #b7caff;
-      border-color: var(--primary);
-    }
-
-    .search-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .result-count {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .reset-button {
-      padding: 10px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: white;
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .reset-button:hover {
-      background: #f0f3f9;
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .resource-card {
+    .field {
       display: flex;
       flex-direction: column;
-      padding: 22px;
-      background: var(--surface);
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 44px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      border-radius: 7px;
+      background: white;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
     }
 
-    .resource-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 9px 24px rgba(20, 40, 80, 0.08);
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid #8bb8ed;
+      border-color: var(--blue);
     }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
+    .full-width {
+      grid-column: 1 / -1;
     }
 
+    .action-button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 22px;
+      background: var(--blue);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-button:hover {
+      background: var(--navy);
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    #matchResults {
+      margin-top: 25px;
+    }
+
+    .match-card,
+    .resource-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .match-card h5 {
+      font-size: 18px;
+      margin: 8px 0;
+      color: var(--navy);
+    }
+
+    .match-label,
     .tag {
       display: inline-block;
-      padding: 4px 9px;
+      background: var(--light-blue);
+      color: var(--blue);
       border-radius: 20px;
-      background: #edf2ff;
-      color: #3156a5;
-      font-size: 11px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 700;
+      margin: 2px;
     }
 
     .status-tag.open {
-      background: #e4f5eb;
+      background: #e7f5ec;
       color: var(--green);
     }
 
     .status-tag.closed {
-      background: #fdeaea;
+      background: #fcebea;
       color: var(--red);
     }
 
     .status-tag.check {
-      background: #fff2df;
-      color: var(--orange);
-    }
-
-    .resource-card h3 {
-      margin-bottom: 10px;
-      font-size: 19px;
-      line-height: 1.35;
-    }
-
-    .resource-card p {
-      margin-bottom: 10px;
-      color: #4e596b;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .resource-card .award {
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .resource-card .muted {
-      margin-top: auto;
-      padding-top: 8px;
-      color: #8791a2;
-      font-size: 11px;
-    }
-
-    .resource-card a {
-      display: inline-block;
-      margin-top: 15px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .no-results {
-      grid-column: 1 / -1;
-      padding: 50px 20px;
-      text-align: center;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .no-results p {
-      margin-top: 8px;
-      color: var(--muted);
-    }
-
-    .match-results {
-      margin-top: 22px;
-    }
-
-    .match-results h4 {
-      margin-bottom: 8px;
-      font-size: 17px;
+      background: #fff4db;
+      color: #875c00;
     }
 
     .match-notice {
-      margin-bottom: 18px;
       color: var(--muted);
       font-size: 13px;
+      background: var(--background);
+      padding: 12px;
+      border-radius: 7px;
     }
 
-    .match-card {
-      padding: 18px;
-      margin-top: 12px;
-      background: #f8faff;
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .filter-grid input,
+    .filter-grid select {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 7px;
+      background: white;
     }
 
-    .match-card h5 {
-      margin-bottom: 7px;
-      font-size: 16px;
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .match-card p {
-      margin-top: 5px;
-      color: #4e596b;
-      font-size: 13px;
+    #resultCount {
+      font-weight: 700;
+      color: var(--blue);
     }
 
+    .reset-button {
+      background: white;
+      color: var(--blue);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .card-tags {
+      margin-bottom: 12px;
+    }
+
+    .resource-card h3 {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .resource-card p {
+      font-size: 14px;
+    }
+
+    .award {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .resource-card a,
     .match-card a {
       display: inline-block;
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 8px;
       font-weight: 700;
+      text-decoration: none;
     }
 
-    .match-label {
-      display: inline-block;
-      padding: 3px 8px;
-      margin-bottom: 8px;
-      border-radius: 20px;
-      background: #e4f5eb;
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
+    .resource-card a:hover,
+    .match-card a:hover {
+      text-decoration: underline;
     }
 
-    .about-section {
-      padding: 55px 0;
-      background: white;
-      border-top: 1px solid var(--border);
-    }
-
-    .about-content {
-      max-width: 760px;
-    }
-
-    .about-content h2 {
-      margin-bottom: 15px;
-      font-size: 27px;
-    }
-
-    .about-content p {
-      margin-bottom: 12px;
+    .about-panel p {
       color: var(--muted);
-      font-size: 15px;
     }
 
     footer {
-      padding: 25px 0;
-      background: #172033;
-      color: #d3d9e5;
+      background: var(--navy);
+      color: white;
       text-align: center;
-      font-size: 12px;
+      padding: 25px 15px;
+      font-size: 13px;
     }
 
-    @media (max-width: 850px) {
-      .results-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
+    @media (max-width: 760px) {
       .navbar {
-        padding: 15px 0;
+        padding: 14px 0;
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .nav-links {
-        gap: 15px;
+      nav {
+        gap: 14px;
       }
 
       .hero {
         padding: 55px 0;
       }
 
-      .search-grid,
-      .results-grid {
+      .form-grid,
+      .filter-grid {
         grid-template-columns: 1fr;
       }
 
-      .search-panel {
-        padding: 18px;
+      .panel {
+        padding: 20px;
       }
     }
   </style>
+
+  <script defer src="scholarships.js"></script>
+  <script defer src="app.js"></script>
 </head>
 
 <body>
 
   <header>
     <div class="container navbar">
-      <a class="logo" href="#">StudentAid Navigator</a>
+      <a class="brand" href="#">StudentAid Navigator</a>
 
-      <nav class="nav-links">
+      <nav>
         <a href="#personalFinder">Personal Finder</a>
         <a href="#search">Search</a>
         <a href="#resources">Scholarships</a>
@@ -448,9 +406,9 @@
     </div>
   </header>
 
-  <section class="hero">
+  <div class="hero">
     <div class="container">
-      <span class="hero-label">STUDENT FINANCIAL AID DIRECTORY</span>
+      <div class="eyebrow">STUDENT FINANCIAL AID DIRECTORY</div>
 
       <h1>Find Scholarships and Financial Aid Opportunities</h1>
 
@@ -459,97 +417,173 @@
         that can help make your education more affordable.
       </p>
 
-      <a href="#personalFinder" class="primary-button">
+      <a class="primary-button" href="#personalFinder">
         Find Your Scholarships
       </a>
     </div>
-  </section>
+  </div>
 
   <main class="container">
 
-    <section class="search-panel" id="personalFinder">
-      <h3>Personalized Scholarship Finder</h3>
+    <section id="personalFinder">
+      <div class="panel">
 
-      <p class="panel-description">
-        Enter your information to discover scholarship opportunities
-        that may match your profile.
-      </p>
+        <h2>Personalized Scholarship Finder</h2>
 
-      <div class="search-grid">
+        <p class="section-description">
+          Enter your information to discover scholarship opportunities
+          that may match your profile.
+        </p>
 
-        <select id="profileState" aria-label="Your state">
-          <option value="">Select Your State</option>
-          <option value="New Jersey">New Jersey</option>
-          <option value="Other">Other State</option>
-        </select>
+        <div class="form-grid">
 
-        <select id="profileGrade" aria-label="Your education level">
-          <option value="">Select Education Level</option>
-          <option value="9">Grade 9</option>
-          <option value="10">Grade 10</option>
-          <option value="11">Grade 11</option>
-          <option value="12">Grade 12</option>
-          <option value="College">College Student</option>
-        </select>
+          <div class="field">
+            <label for="profileState">State of Residence</label>
+            <select id="profileState">
+              <option value="">Select your state</option>
+              <option value="New Jersey">New Jersey</option>
+              <option value="Other State">Other State</option>
+            </select>
+          </div>
 
-        <input
-          type="number"
-          id="profileGPA"
-          placeholder="Unweighted GPA (0.0–4.0)"
-          min="0"
-          max="4"
-          step="0.01"
-          aria-label="Unweighted GPA on a 4.0 scale"
-        >
+          <div class="field">
+            <label for="profileGrade">Education Level</label>
+            <select id="profileGrade">
+              <option value="">Select education level</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+              <option value="College">College Student</option>
+            </select>
+          </div>
 
-        <select id="profileMajor" aria-label="Intended major">
-          <option value="">Select Intended Major</option>
-          <option value="Business">Business</option>
-          <option value="Finance">Finance</option>
-          <option value="Economics">Economics</option>
-          <option value="Engineering">Engineering</option>
-          <option value="Computer Science">Computer Science</option>
-          <option value="Other">Other Major</option>
-          <option value="Undecided">Undecided</option>
-        </select>
+          <div class="field">
+            <label for="profileGPA">Unweighted GPA (0.0–4.0)</label>
+            <input
+              type="number"
+              id="profileGPA"
+              min="0"
+              max="4"
+              step="0.01"
+              placeholder="Example: 3.75"
+            >
+          </div>
 
-        <select id="profileNeed" aria-label="Financial need">
-          <option value="">Select Financial Need</option>
-          <option value="Yes">I need financial assistance</option>
-          <option value="No">I do not need financial assistance</option>
-          <option value="Prefer not to say">Prefer not to say</option>
-        </select>
+          <div class="field">
+            <label for="profileMajor">Intended Major</label>
+            <select id="profileMajor">
+              <option value="">Select intended major</option>
+              <option value="Business">Business</option>
+              <option value="Finance">Finance</option>
+              <option value="Economics">Economics</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Other">Other Major</option>
+              <option value="Undecided">Undecided</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileNeed">Financial Need</label>
+            <select id="profileNeed">
+              <option value="">Select an option</option>
+              <option value="Yes">I need financial assistance</option>
+              <option value="No">I do not need financial assistance</option>
+              <option value="Unknown">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileCitizenship">Citizenship / Immigration Status</label>
+            <select id="profileCitizenship">
+              <option value="">Select your status</option>
+              <option value="US Citizen">U.S. Citizen</option>
+              <option value="Permanent Resident">U.S. Permanent Resident</option>
+              <option value="Other Eligible Status">Other Eligible Status</option>
+              <option value="Other">Other / Not Sure</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileCollegePlan">College Plan</label>
+            <select id="profileCollegePlan">
+              <option value="">Select your college plan</option>
+              <option value="Two-Year">Two-Year College</option>
+              <option value="Four-Year">Four-Year College</option>
+              <option value="Undecided">Not Decided</option>
+              <option value="Already Enrolled">Already Enrolled</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileRank">High School Class Rank</label>
+            <select id="profileRank">
+              <option value="">Select class rank</option>
+              <option value="Top 5%">Top 5%</option>
+              <option value="Top 10%">Top 10%</option>
+              <option value="Top 15%">Top 15%</option>
+              <option value="Other">Other</option>
+              <option value="Unknown">I do not know</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileNJResident">New Jersey Residency</label>
+            <select id="profileNJResident">
+              <option value="">Select an option</option>
+              <option value="Yes">Yes, I am a NJ resident</option>
+              <option value="No">No</option>
+              <option value="Unknown">Not Sure</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="profileNJBEST">NJBEST 529 Account</label>
+            <select id="profileNJBEST">
+              <option value="">Select an option</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Unknown">Not Sure</option>
+            </select>
+          </div>
+
+          <div class="full-width">
+            <button class="action-button" id="matchButton" type="button">
+              Find My Scholarships
+            </button>
+          </div>
+
+        </div>
+
+        <p class="notice">
+          Recommendations are preliminary. Always confirm eligibility,
+          deadlines, and application requirements with the official provider.
+        </p>
+
+        <div id="matchResults" aria-live="polite"></div>
 
       </div>
-
-      <button type="button" id="matchButton" class="primary-button">
-        Find My Scholarships
-      </button>
-
-      <div id="matchResults" class="match-results" aria-live="polite"></div>
-
-      <p class="panel-description" style="margin-top: 15px; margin-bottom: 0;">
-        Recommendations are preliminary. Always confirm eligibility,
-        deadlines, and application requirements with the official provider.
-      </p>
     </section>
 
     <section id="search">
-      <div class="section-heading">
-        <h2>Find Financial Aid</h2>
-        <p>Search and filter scholarship programs based on your needs.</p>
-      </div>
+      <div class="panel">
 
-      <section class="search-panel">
+        <h2>Find Financial Aid</h2>
+
+        <p class="section-description">
+          Search and filter scholarship programs based on your needs.
+        </p>
+
         <h3>Search and Filter Programs</h3>
 
-        <div class="search-grid">
+        <div class="filter-grid">
 
           <input
             type="search"
             id="keyword"
-            placeholder="Search scholarships, grants, or keywords..."
-            aria-label="Search by keyword"
+            placeholder="Search scholarships..."
+            aria-label="Search scholarships"
           >
 
           <select id="stateFilter" aria-label="Filter by location">
@@ -576,59 +610,58 @@
 
         </div>
 
-        <div class="search-actions">
-          <p class="result-count" id="resultCount">
-            Loading programs...
-          </p>
-
+        <div class="results-heading">
+          <span id="resultCount">Loading programs...</span>
           <button class="reset-button" id="resetButton" type="button">
             Reset Filters
           </button>
         </div>
-      </section>
 
-      <section id="resources">
-        <div class="results-grid" id="resultsGrid">
-          <p>Loading scholarship programs...</p>
-        </div>
-      </section>
+        <div id="resultsGrid"></div>
+
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="panel">
+        <h2>Scholarship Directory</h2>
+        <p class="section-description">
+          Browse available scholarship and financial aid programs.
+        </p>
+        <p>
+          Use the search and filter tools above to find programs
+          that match your education level and location.
+        </p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="panel about-panel">
+        <h2>About StudentAid Navigator</h2>
+
+        <p>
+          StudentAid Navigator is a student-focused directory designed
+          to make scholarship and financial aid information easier to find.
+        </p>
+
+        <p>
+          The platform brings together scholarship programs, government
+          grants, and other educational funding resources in one place.
+        </p>
+
+        <p>
+          Information may change. Students should always visit the
+          official program website to confirm eligibility requirements,
+          deadlines, and application details.
+        </p>
+      </div>
     </section>
 
   </main>
 
-  <section class="about-section" id="about">
-    <div class="container about-content">
-      <h2>About StudentAid Navigator</h2>
-
-      <p>
-        StudentAid Navigator is a student-focused directory designed
-        to make scholarship and financial aid information easier to find.
-      </p>
-
-      <p>
-        The platform brings together scholarship programs, government
-        grants, and other educational funding resources in one place.
-      </p>
-
-      <p>
-        Information may change. Students should always visit the
-        official program website to confirm eligibility requirements,
-        deadlines, and application details.
-      </p>
-    </div>
-  </section>
-
   <footer>
-    <div class="container">
-      <p>
-        © 2026 StudentAid Navigator. Built to help students discover
-        educational funding opportunities.
-      </p>
-    </div>
+    © 2026 StudentAid Navigator. Built to help students discover educational funding opportunities.
   </footer>
-
-  <script src="scholarships.js"></script>
-  <script src="app.js"></script>
 
 </body>
 </html>
