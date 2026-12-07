@@ -207,6 +207,7 @@ function renderMatches() {
     '<h4>Your Preliminary Results</h4>' +
     summary +
     '<p class="match-notice">A potential match means no definite conflict was found using the information entered. It is not a confirmed eligibility decision or an award. Check every requirement with the official provider.</p>' +
+    (profile.major ? '<p class="match-notice">Your selected major (' + escapeHTML(profile.major) + ') is displayed in your profile but is not used to exclude or rank programs because this directory does not yet contain verified major-specific restrictions.</p>' : '') +
     renderSection("Potential Scholarship and Aid Matches",
       "These programs do not have a definite conflict with the profile information entered. Review the warnings on each card before applying.",
       result.matches, function (item) { return renderPotentialCard(item); },

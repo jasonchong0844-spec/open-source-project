@@ -95,16 +95,18 @@
     }
 
     if (req.requiredCollegePlan) {
-      if (!profile.collegePlan || profile.collegePlan === "Undecided") {
-        warn("Select your college plan to check the required enrollment type.");
+      if (!profile.collegePlan || profile.collegePlan === "Undecided" ||
+          profile.collegePlan === "Already Enrolled") {
+        warn("Confirm that your college or enrollment plan meets the " + req.requiredCollegePlan + " requirement.");
       } else if (profile.collegePlan !== req.requiredCollegePlan) {
         reject("This program requires a " + req.requiredCollegePlan + " college plan.");
       }
     }
 
     if (Array.isArray(req.allowedCollegePlans) && req.allowedCollegePlans.length) {
-      if (!profile.collegePlan || profile.collegePlan === "Undecided") {
-        warn("Confirm that your college plan meets this program's enrollment requirements.");
+      if (!profile.collegePlan || profile.collegePlan === "Undecided" ||
+          profile.collegePlan === "Already Enrolled") {
+        warn("Confirm that your college or enrollment plan meets this program's enrollment requirements.");
       } else if (!req.allowedCollegePlans.includes(profile.collegePlan)) {
         reject("Your selected college plan does not match the program's enrollment requirements.");
       }

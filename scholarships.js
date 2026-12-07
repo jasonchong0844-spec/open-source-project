@@ -72,6 +72,7 @@ const scholarships = [
     source: "New Jersey HESAA",
     sourceUrl: "https://www.hesaa.org/Pages/TAG.aspx",
     lastVerified: "2026-12-06",
+    futureForHighSchoolSeniors: true,
     requirements: { requiresNJResidency: true, financialNeedConsidered: true },
     verificationNotes: [
       "HESAA's residency rules include a qualifying New Jersey high-school attendance and graduation pathway in some circumstances. Parent residency and income verification rules may also apply."
@@ -111,6 +112,7 @@ const scholarships = [
     source: "Federal Student Aid, U.S. Department of Education",
     sourceUrl: "https://studentaid.gov/articles/dont-miss-out-on-pell-grants/",
     lastVerified: "2026-12-06",
+    futureForHighSchoolSeniors: true,
     requirements: { federalAidEligibleStatus: true, financialNeedConsidered: true },
     verificationNotes: [
       "The 2026–2027 maximum Pell Grant is $7,395. The 2027–2028 maximum had not yet been announced on the date this record was checked."
@@ -130,6 +132,7 @@ const scholarships = [
     source: "Federal Student Aid, U.S. Department of Education",
     sourceUrl: "https://studentaid.gov/articles/8-things-federal-work-study/",
     lastVerified: "2026-12-06",
+    futureForHighSchoolSeniors: true,
     requirements: { federalAidEligibleStatus: true, financialNeedConsidered: true },
     verificationNotes: [
       "Students must submit the FAFSA, be accepted by a participating institution, and receive a work-study award. Jobs and funding are limited."

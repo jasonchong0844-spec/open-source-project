@@ -129,3 +129,37 @@ test("closed programs and search directories stay in separate result groups", fu
   assert.equal(result.closed.length, 1);
   assert.equal(result.directories.length, 1);
 });
+
+
+test("an already-enrolled student is not automatically excluded when institution type is unknown", function () {
+  const item = program({ requirements: { requiredCollegePlan: "Four-Year" } });
+  const result = matcher.evaluateProgram(item, Object.assign({}, baseProfile, { collegePlan: "Already Enrolled" }));
+  assert.equal(result.excluded, false);
+  assert.ok(result.warnings.length > 0);
+});
+
+test("Pell Grant is a future college option for a current high-school senior", function () {
+  const pell = program({
+    id: "federal-pell-grant",
+    grades: ["12", "College"],
+    futureForHighSchoolSeniors: true,
+    requirements: { federalAidEligibleStatus: true }
+  });
+  const result = matcher.matchPrograms([pell], baseProfile, new Date("2026-12-06T12:00:00Z"));
+  assert.equal(result.matches.length, 0);
+  assert.equal(result.future.length, 1);
+});
+
+test("scholarship database has unique IDs and secure official URLs", function () {
+  global.window = {};
+  require("../scholarships.js");
+  const records = global.window.scholarships;
+  assert.ok(records.length >= 15);
+  const ids = records.map(function (record) { return record.id; });
+  assert.equal(new Set(ids).size, ids.length);
+  records.forEach(function (record) {
+    assert.ok(record.name && record.category && record.deadline && record.status);
+    assert.equal(new URL(record.url).protocol, "https:");
+    assert.ok(record.source && record.sourceUrl && record.lastVerified);
+  });
+});
