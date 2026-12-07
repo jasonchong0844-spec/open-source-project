@@ -2,65 +2,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentAid Navigator</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f7fb;
-            color: #1f2937;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find federal student aid, scholarships, and state financial assistance programs in the United States.">
+<title>StudentAid Navigator | Find Financial Aid</title>
 
-        header {
-            background: #173b68;
-            color: white;
-            padding: 35px 20px;
-            text-align: center;
-        }
+<style>
+:root {
+    --navy: #15345b;
+    --blue: #2563eb;
+    --light: #f3f6fb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
 
-        main {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 20px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .card {
-            background: white;
-            padding: 22px;
-            margin-bottom: 18px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #00000010;
-        }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
 
-        a {
-            color: #1769aa;
-        }
-    </style>
+header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 7%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #15345b, #2563eb);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #e0eaff;
+}
+
+.search-box {
+    max-width: 680px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: bold;
+    background: var(--blue);
+    color: white;
+}
+
+.search-box button {
+    background: #0f172a;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+    font-size: 26px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    min-width: 190px;
+}
+
+.results-info {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px #0000000c;
+}
+
+.tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eaf1ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+    grid-column: 1 / -1;
+}
+
+.notice {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 35px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer {
+    background: #102744;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    margin-top: 65px;
+}
+
+footer a {
+    color: #bfdbfe;
+    text-decoration: none;
+}
+
+footer p {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 12px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        padding: 15px;
+    }
+
+    .filters select {
+        width: 100%;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
-        <h1>StudentAid Navigator</h1>
-        <p>Find financial aid opportunities for your education.</p>
-    </header>
 
-    <main>
-        <section class="card">
-            <h2>Federal Student Aid</h2>
-            <p>Learn about federal financial aid and FAFSA.</p>
-            <a href="https://studentaid.gov/">Visit Federal Student Aid</a>
-        </section>
+<header>
+    <nav>
+        <div class="logo">StudentAid Navigator</div>
+        <div>
+            <a href="#search">Search</a>
+            <a href="#resources">Resources</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+</header>
 
-        <section class="card">
-            <h2>Scholarships</h2>
-            <p>Explore scholarship opportunities for students.</p>
-        </section>
+<section class="hero">
+    <h1>Find Financial Aid for Your Future</h1>
+    <p>
+        Discover scholarships, federal grants, and state financial
+        assistance programs to help make college more affordable.
+    </p>
 
-        <section class="card">
-            <h2>State Financial Aid</h2>
-            <p>Find financial assistance programs in your state.</p>
-        </section>
-    </main>
+    <div class="search-box">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search scholarships, FAFSA, grants..."
+            aria-label="Search financial aid resources"
+        >
+        <button onclick="renderResources()">Search</button>
+    </div>
+</section>
+
+<main class="container" id="search">
+
+    <div class="section-heading">
+        <h2>Explore Financial Aid</h2>
+        <p>Search verified starting points from official organizations.</p>
+    </div>
+
+    <div class="filters">
+
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Federal">Federal Aid</option>
+            <option value="State">State Aid</option>
+            <option value="Scholarship">Scholarships</option>
+            <option value="College">College Planning</option>
+        </select>
+
+        <select id="locationFilter" aria-label="Filter by location">
+            <option value="all">All Locations</option>
+            <option value="Nationwide">Nationwide</option>
+            <option value="New Jersey">New Jersey</option>
+        </select>
+
+        <button onclick="resetFilters()">Reset Filters</button>
+
+    </div>
+
+    <div class="results-info" id="resultsCount"></div>
+
+    <div class="grid" id="resources"></div>
+
+    <div class="notice" id="about">
+        <strong>Important Information</strong>
+        <p>
+            StudentAid Navigator is an independent educational project.
+            It is not affiliated with the U.S. Department of Education
+            or any state government.
+        </p>
+        <p>
+            Financial aid eligibility, deadlines, and award amounts
+            can change. Always verify current requirements with the
+            official organization before applying.
+        </p>
+        <p>
+            This directory is an initial collection of official
+            starting points, not a complete scholarship database.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <h3>StudentAid Navigator</h3>
+    <p>Making financial aid information easier to find.</p>
+    <p>
+        <a href="https://studentaid.gov/">Federal Student Aid</a>
+        |
+        <a href="https://www.hesaa.org/">New Jersey HESAA</a>
+        |
+        <a href="https://www.careeronestop.org/">CareerOneStop</a>
+    </p>
+    <p>Open-source educational project.</p>
+    <p>© 2026 StudentAid Navigator</p>
+</footer>
+
+<script>
+
+const resources = [
+
+    {
+        title: "FAFSA Application",
+        category: "Federal",
+        location: "Nationwide",
+        description: "Complete the Free Application for Federal Student Aid to be considered for federal student aid and many state and institutional programs.",
+        keywords: "fafsa application federal financial aid college",
+        url: "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+
+    {
+        title: "Federal Pell Grant",
+        category: "Federal",
+        location: "Nationwide",
+        description: "Learn about the federal Pell Grant, a need-based grant for eligible undergraduate students.",
+        keywords: "pell grant federal undergraduate low income",
+        url: "https://studentaid.gov/understand-aid/types/grants/pell"
+    },
+
+    {
+        title: "Federal Student Loans",
+        category: "Federal",
+        location: "Nationwide",
+        description: "Understand federal student loan options, interest, repayment, and borrowing responsibilities.",
+        keywords: "student loans federal borrowing repayment",
+        url: "https://studentaid.gov/understand-aid/types/loans"
+    },
+
+    {
+        title: "Federal Work-Study",
+        category: "Federal",
+        location: "Nationwide",
+        description: "Explore part-time employment opportunities for eligible students through the Federal Work-Study program.",
+        keywords: "work study student employment part time",
+        url: "https://studentaid.gov/understand-aid/types/work-study"
+    },
+
+    {
+        title: "CareerOneStop Scholarship Finder",
+        category: "Scholarship",
+        location: "Nationwide",
+        description: "Search scholarship opportunities using the U.S. Department of Labor's CareerOneStop resource.",
+        keywords: "scholarships scholarship search private funding",
+        url: "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx"
+    },
+
+    {
+        title: "Federal Student Aid Resources",
+        category: "College",
+        location: "Nationwide",
+        description: "Explore official information about grants, loans, scholarships, and paying for college.",
+        keywords: "student aid college planning government resources",
+        url: "https://studentaid.gov/"
+    },
+
+    {
+        title: "New Jersey HESAA",
+        category: "State",
+        location: "New Jersey",
+        description: "Visit the Higher Education Student Assistance Authority for New Jersey financial aid information and programs.",
+        keywords: "new jersey hesaa state financial aid",
+        url: "https://www.hesaa.org/"
+    },
+
+    {
+        title: "New Jersey Tuition Aid Grant",
+        category: "State",
+        location: "New Jersey",
+        description: "Explore the Tuition Aid Grant program and review current eligibility and application requirements.",
+        keywords: "new jersey tag tuition aid grant college",
+        url: "https://www.hesaa.org/"
+    },
+
+    {
+        title: "New Jersey Garden State Guarantee",
+        category: "State",
+        location: "New Jersey",
+        description: "Learn about New Jersey's Garden State Guarantee and its eligibility requirements.",
+        keywords: "garden state guarantee new jersey college tuition",
+        url: "https://www.hesaa.org/"
+    },
+
+    {
+        title: "New Jersey Community College Opportunity Grant",
+        category: "State",
+        location: "New Jersey",
+        description: "Find information about tuition assistance for eligible New Jersey community college students.",
+        keywords: "community college opportunity grant nj tuition",
+        url: "https://www.hesaa.org/"
+    }
+
+];
+
+function renderResources() {
+
+    const searchValue =
+        document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const location =
+        document.getElementById("locationFilter").value;
+
+    const filtered = resources.filter(item => {
+
+        const matchesSearch =
+            (item.title + " " +
+            item.description + " " +
+            item.keywords).toLowerCase()
+            .includes(searchValue);
+
+        const matchesCategory =
+            category === "all" ||
+            item.category === category;
+
+        const matchesLocation =
+            location === "all" ||
+            item.location === location ||
+            item.location === "Nationwide";
+
+        return matchesSearch &&
+               matchesCategory &&
+               matchesLocation;
+
+    });
+
+    const container =
+        document.getElementById("resources");
+
+    document.getElementById("resultsCount")
+        .textContent =
+        filtered.length + " resources found";
+
+    if (filtered.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty">
+                <h3>No results found</h3>
+                <p>Try another keyword or change your filters.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+
+        <article class="card">
+
+            <span class="tag">
+                ${item.category} · ${item.location}
+            </span>
+
+            <h3>${item.title}</h3>
+
+            <p>${item.description}</p>
+
+            <a href="${item.url}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit Official Resource →
+            </a>
+
+        </article>
+
+    `).join("");
+
+}
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("categoryFilter").value = "all";
+    document.getElementById("locationFilter").value = "all";
+
+    renderResources();
+
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderResources);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change", renderResources);
+
+document.getElementById("locationFilter")
+    .addEventListener("change", renderResources);
+
+renderResources();
+
+</script>
+
 </body>
 </html>
