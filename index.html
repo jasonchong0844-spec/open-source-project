@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Find scholarships, grants, and financial aid opportunities across the United States.">
+  <meta name="description" content="Search scholarships and financial aid, then screen opportunities against your student profile using published eligibility requirements.">
+  <meta name="theme-color" content="#142b4a">
   <title>StudentAid Navigator | Find Scholarships</title>
 
   <style>
@@ -273,6 +274,31 @@
       border-radius: 7px;
     }
 
+    .match-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .match-summary div {
+      background: var(--light-blue);
+      border-radius: 9px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .match-summary strong, .match-summary span { display: block; }
+    .match-summary strong { color: var(--navy); font-size: 25px; line-height: 1.2; }
+    .match-summary span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .match-section { margin-top: 28px; }
+    .match-section h4 { color: var(--navy); margin-bottom: 6px; }
+    .verification-list { padding-left: 22px; }
+    .no-results { border: 1px solid var(--border); border-radius: 9px; padding: 16px; margin-top: 15px; background: #fff; }
+    .field-hint { color: var(--muted); font-size: 12px; margin: 0; }
+
+    @media (max-width: 520px) { .match-summary { grid-template-columns: 1fr; } }
+
     .filter-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -388,6 +414,7 @@
   </style>
 
   <script defer src="scholarships.js"></script>
+  <script defer src="matcher.js"></script>
   <script defer src="app.js"></script>
 </head>
 
@@ -431,8 +458,8 @@
         <h2>Personalized Scholarship Finder</h2>
 
         <p class="section-description">
-          Enter your information to discover scholarship opportunities
-          that may match your profile.
+          Enter your information to screen scholarships and financial aid against published eligibility rules.
+          Missing or uncertain details are shown as items to verify instead of being treated as automatic disqualifiers.
         </p>
 
         <div class="form-grid">
@@ -456,6 +483,20 @@
               <option value="12">Grade 12</option>
               <option value="College">College Student</option>
             </select>
+          </div>
+
+          <div class="field">
+            <label for="profileGradYear">Expected High School Graduation Year</label>
+            <select id="profileGradYear">
+              <option value="">Select graduation year</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031 or later</option>
+              <option value="Other">Other / Not sure</option>
+            </select>
+            <p class="field-hint">Some scholarships are limited to a specific graduating class.</p>
           </div>
 
           <div class="field">
@@ -539,6 +580,17 @@
           </div>
 
           <div class="field">
+            <label for="profileNJHighSchool">NJ High School Residency Pathway</label>
+            <select id="profileNJHighSchool">
+              <option value="">Select an option</option>
+              <option value="Yes">I attended an NJ high school for 3+ years and graduated in NJ</option>
+              <option value="No">No</option>
+              <option value="Unknown">Not sure</option>
+            </select>
+            <p class="field-hint">Some NJ aid programs recognize this alternative pathway. Confirm the full rules with HESAA.</p>
+          </div>
+
+          <div class="field">
             <label for="profileNJBEST">NJBEST 529 Account</label>
             <select id="profileNJBEST">
               <option value="">Select an option</option>
@@ -561,7 +613,7 @@
           deadlines, and application requirements with the official provider.
         </p>
 
-        <div id="matchResults" aria-live="polite"></div>
+        <div id="matchResults" aria-live="polite" aria-atomic="false"></div>
 
       </div>
     </section>
@@ -611,13 +663,13 @@
         </div>
 
         <div class="results-heading">
-          <span id="resultCount">Loading programs...</span>
+          <span id="resultCount" role="status">Loading programs...</span>
           <button class="reset-button" id="resetButton" type="button">
             Reset Filters
           </button>
         </div>
 
-        <div id="resultsGrid"></div>
+        <div id="resultsGrid" aria-live="polite"></div>
 
       </div>
     </section>
@@ -650,9 +702,7 @@
         </p>
 
         <p>
-          Information may change. Students should always visit the
-          official program website to confirm eligibility requirements,
-          deadlines, and application details.
+          Information is checked periodically and may change without notice. Each listing shows its last-checked date and links to its official source. Students must confirm eligibility, deadlines, and application details with the provider before applying. A potential match is not an award or an official eligibility decision.
         </p>
       </div>
     </section>
