@@ -7,12 +7,13 @@ const scholarships = [
     state: "Nationwide",
     grades: ["12"],
     award: "$20,000",
-    deadline: "September 30, 2026 (2027 program)",
+    deadline: "September 30, 2026",
     status: "2027 application deadline passed",
-    eligibility: "High school seniors graduating in the 2026–2027 school year. Applicants must meet the program's citizenship or eligible-status requirements, have at least a 3.0 GPA, and plan to attend an accredited U.S. college.",
+    eligibility: "High school seniors graduating in the 2026–2027 school year. Applicants must meet eligible citizenship or immigration status requirements, have at least a 3.0 GPA, and plan to attend an accredited U.S. college.",
     url: "https://www.coca-colascholarsfoundation.org/apply/",
     source: "Coca-Cola Scholars Foundation",
-    sourceUrl: "https://www.coca-colascholarsfoundation.org/apply/"
+    sourceUrl: "https://www.coca-colascholarsfoundation.org/apply/",
+    lastVerified: "2026-12-06"
   },
   {
     id: "nj-stars",
@@ -20,13 +21,14 @@ const scholarships = [
     category: "State Scholarship",
     state: "New Jersey",
     grades: ["12"],
-    award: "Tuition assistance",
+    award: "Eligible community college tuition",
     deadline: "Check with HESAA and your county college",
     status: "Check current application requirements",
-    eligibility: "New Jersey residents who rank in the top 15% of their high school class at the end of junior or senior year may qualify. Students must meet additional residency, enrollment, and course requirements. The award covers eligible tuition, not all college expenses.",
+    eligibility: "New Jersey residents who rank in the top 15% of their high school class at the end of junior or senior year may qualify. Additional residency, enrollment, and course requirements apply.",
     url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
-    source: "New Jersey Higher Education Student Assistance Authority",
-    sourceUrl: "https://www.hesaa.org/Documents/FactSheets/NJSTARS/FactSheetfor2027HSGrad.pdf"
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "nj-stars-ii",
@@ -37,10 +39,11 @@ const scholarships = [
     award: "Up to $2,500 per academic year",
     deadline: "Check with HESAA",
     status: "Check current application requirements",
-    eligibility: "NJ STARS recipients who earn an associate degree at a New Jersey county college and transfer to an eligible New Jersey four-year college may qualify. The program provides up to four semesters of support, subject to requirements.",
+    eligibility: "NJ STARS recipients who earn an associate degree at a New Jersey county college and transfer to an eligible New Jersey four-year college may qualify.",
     url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
-    source: "New Jersey Higher Education Student Assistance Authority",
-    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "nj-tuition-aid-grant",
@@ -51,10 +54,11 @@ const scholarships = [
     award: "Varies by eligibility and school",
     deadline: "Check current HESAA deadlines",
     status: "Application required",
-    eligibility: "Need-based grant for eligible New Jersey residents attending approved New Jersey colleges full time. Students generally need to complete the FAFSA or the NJ Alternative Financial Aid Application and meet state requirements.",
+    eligibility: "Need-based grant for eligible New Jersey residents attending approved New Jersey colleges. Students generally need to complete the FAFSA or NJ Alternative Financial Aid Application and meet state requirements.",
     url: "https://www.hesaa.org/Pages/TAG.aspx",
-    source: "New Jersey Higher Education Student Assistance Authority",
-    sourceUrl: "https://www.hesaa.org/Pages/TAG.aspx"
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/Pages/TAG.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "garden-state-guarantee",
@@ -65,10 +69,11 @@ const scholarships = [
     award: "Tuition and eligible fees may be covered",
     deadline: "Check with your college",
     status: "Check current eligibility",
-    eligibility: "A state financial aid program for eligible New Jersey students attending participating public four-year colleges. Income, enrollment, residency, and other program requirements apply.",
+    eligibility: "For eligible New Jersey students attending participating public four-year colleges. Income, enrollment, residency, and other program requirements apply.",
     url: "https://www.hesaa.org/",
-    source: "New Jersey Higher Education Student Assistance Authority",
-    sourceUrl: "https://www.hesaa.org/"
+    source: "New Jersey HESAA",
+    sourceUrl: "https://www.hesaa.org/",
+    lastVerified: "2026-12-06"
   },
   {
     id: "federal-pell-grant",
@@ -82,7 +87,8 @@ const scholarships = [
     eligibility: "Need-based federal grant for eligible undergraduate students who have not earned a bachelor's, graduate, or professional degree. Other eligibility requirements apply.",
     url: "https://studentaid.gov/understand-aid/types/grants/pell",
     source: "Federal Student Aid",
-    sourceUrl: "https://studentaid.gov/understand-aid/types/grants/pell"
+    sourceUrl: "https://studentaid.gov/understand-aid/types/grants/pell",
+    lastVerified: "2026-12-06"
   },
   {
     id: "federal-work-study",
@@ -93,10 +99,11 @@ const scholarships = [
     award: "Pay depends on job and hours worked",
     deadline: "Complete the FAFSA and contact your college",
     status: "FAFSA required",
-    eligibility: "Provides part-time employment for eligible students with financial need at participating colleges. Availability and job placement depend on the school.",
+    eligibility: "Part-time employment for eligible students with financial need at participating colleges. Availability and job placement depend on the school.",
     url: "https://studentaid.gov/understand-aid/types/work-study",
     source: "Federal Student Aid",
-    sourceUrl: "https://studentaid.gov/understand-aid/types/work-study"
+    sourceUrl: "https://studentaid.gov/understand-aid/types/work-study",
+    lastVerified: "2026-12-06"
   },
   {
     id: "careeronestop",
@@ -107,10 +114,11 @@ const scholarships = [
     award: "Varies by scholarship",
     deadline: "Varies by scholarship",
     status: "Search available opportunities",
-    eligibility: "Search for scholarships and other financial aid opportunities using your education level, location, and other criteria. Check each scholarship provider's rules before applying.",
+    eligibility: "Search for scholarships and financial aid opportunities using education level, location, and other criteria. Check each provider's rules.",
     url: "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx",
     source: "U.S. Department of Labor CareerOneStop",
-    sourceUrl: "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx"
+    sourceUrl: "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "collegeboard-bigfuture",
@@ -121,16 +129,12 @@ const scholarships = [
     award: "Varies by scholarship",
     deadline: "Varies by scholarship",
     status: "Search available opportunities",
-    eligibility: "Search scholarships and financial aid opportunities. Eligibility, award amounts, and deadlines are determined by each scholarship provider.",
+    eligibility: "Search scholarships and financial aid opportunities. Eligibility, awards, and deadlines depend on each provider.",
     url: "https://bigfuture.collegeboard.org/pay-for-college/scholarship-search",
     source: "College Board BigFuture",
-    sourceUrl: "https://bigfuture.collegeboard.org/pay-for-college/scholarship-search"
-  }
-];
-
-window.scholarships = scholarships;
-
-scholarships.push(
+    sourceUrl: "https://bigfuture.collegeboard.org/pay-for-college/scholarship-search",
+    lastVerified: "2026-12-06"
+  },
   {
     id: "nj-governor-urban",
     name: "Governor's Urban Scholarship",
@@ -143,7 +147,8 @@ scholarships.push(
     eligibility: "For eligible New Jersey students who rank in the top 5% of their high school class and have at least a 3.0 GPA at the end of junior year. Applicants must reside in one of the 33 designated municipalities.",
     url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
     source: "New Jersey HESAA",
-    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "njbest-529",
@@ -154,10 +159,11 @@ scholarships.push(
     award: "Up to $6,000",
     deadline: "Check HESAA",
     status: "Check current application availability",
-    eligibility: "For eligible student beneficiaries of NJBEST 529 College Savings Plan accounts when the saved funds are used for qualified expenses at an accredited postsecondary school in New Jersey.",
+    eligibility: "For eligible beneficiaries of NJBEST 529 College Savings Plan accounts when saved funds are used for qualified expenses at an accredited postsecondary school in New Jersey.",
     url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
     source: "New Jersey HESAA",
-    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "nj-governor-vocations",
@@ -168,10 +174,11 @@ scholarships.push(
     award: "Check official program",
     deadline: "Fall: December 1; Spring: June 1",
     status: "Check next application period",
-    eligibility: "Supports eligible women and students of color pursuing a certificate or degree in a construction-related field at an eligible New Jersey community college, county vocational or technical school, or proprietary trade school.",
+    eligibility: "Supports eligible women and students of color pursuing a construction-related certificate or degree at an eligible New Jersey institution.",
     url: "https://www.hesaa.org/Pages/NJScholarships.aspx",
     source: "New Jersey HESAA",
-    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx"
+    sourceUrl: "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    lastVerified: "2026-12-06"
   },
   {
     id: "jack-kent-cooke-college",
@@ -182,9 +189,42 @@ scholarships.push(
     award: "Up to $55,000 per year",
     deadline: "November 11, 2026",
     status: "2027 application closed",
-    eligibility: "For high-achieving high school seniors planning to graduate in spring 2027 and attend an accredited four-year college in fall 2027. Applicants need a minimum unweighted GPA of 3.75, qualifying test scores, and demonstrated financial need. The foundation considers family income up to $95,000.",
+    eligibility: "For high-achieving high school seniors planning to graduate in spring 2027 and attend an accredited four-year college in fall 2027. Minimum unweighted GPA of 3.75 and demonstrated financial need are among the requirements.",
     url: "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/",
     source: "Jack Kent Cooke Foundation",
-    sourceUrl: "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/"
+    sourceUrl: "https://www.jkcf.org/our-scholarships/college-scholarship-program/how-to-apply/",
+    lastVerified: "2026-12-06"
+  },
+  {
+    id: "ge-reagan-foundation",
+    name: "GE-Reagan Foundation Scholarship",
+    category: "Merit and Leadership Scholarship",
+    state: "Nationwide",
+    grades: ["12"],
+    award: "Up to $40,000",
+    deadline: "January 7, 2027 at 3:00 PM EST",
+    status: "Open",
+    eligibility: "For U.S. citizens who are current high school seniors graduating in winter 2026 or spring 2027, have at least a 3.0 GPA, and plan to enroll full time at an accredited four-year U.S. college for the 2027–2028 academic year. Leadership, integrity, drive, and citizenship are considered.",
+    url: "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
+    source: "Ronald Reagan Presidential Foundation and Institute",
+    sourceUrl: "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
+    lastVerified: "2026-12-06"
+  },
+  {
+    id: "nshss-pathfinder-two-year",
+    name: "NSHSS Foundation Pathfinder Scholarship - Two-Year Degree",
+    category: "Merit and Need-Considered Scholarship",
+    state: "Nationwide",
+    grades: ["12"],
+    award: "$5,000",
+    deadline: "April 5, 2027 at 11:59 PM EST",
+    status: "Open",
+    eligibility: "For high school seniors graduating in 2027 who plan to enroll in an accredited college or university. Applicants need at least a 3.0 unweighted GPA and must pursue a community college or two-year associate degree. U.S. citizenship is not required. NSHSS membership is not required. Financial need is considered but is not required.",
+    url: "https://www.nshss.org/scholarships/s/nshss-foundation-pathfinder-scholarship/",
+    source: "National Society of High School Scholars Foundation",
+    sourceUrl: "https://www.nshss.org/scholarships/s/nshss-foundation-pathfinder-scholarship/",
+    lastVerified: "2026-12-06"
   }
-);
+];
+
+window.scholarships = scholarships;
